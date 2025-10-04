@@ -1,0 +1,122 @@
+[
+  {
+    "word": "STACK",
+    "category": "concept",
+    "difficulty": 2,
+    "definition": "Last-in-first-out data structure used in compilers and runtimes"
+  },
+  {
+    "word": "QUEUE",
+    "category": "concept",
+    "difficulty": 2,
+    "definition": "First-in-first-out structure for task scheduling"
+  },
+  {
+    "word": "ASYNC",
+    "category": "concept",
+    "difficulty": 3,
+    "definition": "Non-blocking programming paradigm based on promises"
+  },
+  {
+    "word": "FETCH",
+    "category": "action",
+    "difficulty": 1,
+    "definition": "Retrieve a resource over the network"
+  },
+  {
+    "word": "MERGE",
+    "category": "action",
+    "difficulty": 1,
+    "definition": "Combine code changes into a single branch"
+  },
+  {
+    "word": "TOKEN",
+    "category": "concept",
+    "difficulty": 3,
+    "definition": "Opaque string representing authentication or access"
+  },
+  {
+    "word": "PROXY",
+    "category": "tool",
+    "difficulty": 3,
+    "definition": "Server that forwards client requests to upstream targets"
+  },
+  {
+    "word": "SPARK",
+    "category": "tool",
+    "difficulty": 4,
+    "definition": "Distributed analytics engine for big data processing"
+  },
+  {
+    "word": "REDIS",
+    "category": "tool",
+    "difficulty": 2,
+    "definition": "In-memory key-value data store"
+  },
+  {
+    "word": "SCALA",
+    "category": "language",
+    "difficulty": 3,
+    "definition": "Functional and object-oriented JVM programming language"
+  },
+  {
+    "word": "RUSTY",
+    "category": "language",
+    "difficulty": 4,
+    "definition": "Colloquial nod to the Rust programming ecosystem"
+  },
+  {
+    "word": "SWIFT",
+    "category": "language",
+    "difficulty": 2,
+    "definition": "Apple's modern language for iOS and macOS development"
+  },
+  {
+    "word": "ARRAY",
+    "category": "concept",
+    "difficulty": 1,
+    "definition": "Indexed collection of items of the same type"
+  },
+  {
+    "word": "CACHE",
+    "category": "concept",
+    "difficulty": 2,
+    "definition": "Memory layer that stores frequently accessed data"
+  },
+  {
+    "word": "BUILD",
+    "category": "action",
+    "difficulty": 1,
+    "definition": "Process of compiling and bundling application artifacts"
+  },
+  {
+    "word": "DEBUG",
+    "category": "action",
+    "difficulty": 2,
+    "definition": "Identify and resolve defects in code"
+  },
+  {
+    "word": "NPMJS",
+    "category": "tool",
+    "difficulty": 4,
+    "definition": "Registry for JavaScript packages"
+  },
+  {
+    "word": "LOGIC",
+    "category": "concept",
+    "difficulty": 1,
+    "definition": "Set of rules governing program behavior"
+  },
+  {
+    "word": "PATCH",
+    "category": "action",
+    "difficulty": 2,
+    "definition": "Apply an incremental software update"
+  },
+  {
+    "word": "EVENT",
+    "category": "concept",
+    "difficulty": 1,
+    "definition": "Signal that something has occurred in a system"
+  }
+]

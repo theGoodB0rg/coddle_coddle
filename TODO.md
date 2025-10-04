@@ -1,90 +1,123 @@
-# TODO Checklist for Coddle v1.0 MVP
+# TODO Matrix for Coddle v1.0 MVP
 
-## Project Setup
-- [ ] Initialize Git repository
-- [ ] Set up project structure
-- [ ] Configure ESLint and Prettier
-- [ ] Install necessary dependencies
+## How to Use This File
 
-## Core Game Components
-### CoddleBoard
-- [ ] Create CoddleBoard component
-- [ ] Implement board state management
+- 🔍 Read `docs/AI-CONTEXT.md`, `docs/AGENTS.md`, and `ROADMAP.md` before touching code. Update this checklist _before_ editing files to log intent.
+- ✅ When a task is completed, tick the box **and** document the change in `CHANGELOG.md` with date + summary.
+- 🔁 Keep tasks modular: reference the target path (`src/components`, `src/composables`, etc.) and attach estimates when possible.
+- 📎 If scope grows, split into sub-tasks rather than expanding a single item.
 
-### Tile
-- [ ] Create Tile component
-- [ ] Handle tile states (active, selected, etc.)
+---
 
-### Keyboard
-- [ ] Create Keyboard component
-- [ ] Implement keyboard input handling
+## Phase 0 – Foundation (Day 0-0.5)
 
-### Modal
-- [ ] Create Modal component
-- [ ] Implement modal for game over and sharing
+### Setup & Tooling
 
-### ShareButton
-- [ ] Create ShareButton component
-- [ ] Implement sharing functionality
+> ℹ️ 2025-10-04: Initiating foundational setup (Nuxt + Tailwind install, linting config, env scaffolding).
 
-## Game Logic
-### useGame
-- [ ] Implement game state management
-- [ ] Handle game start, end, and resets
+- [x] Confirm Git repo initialized with `main` default branch and conventional commit policy captured in `docs/AI-CONTEXT.md`. _(2025-10-04: Documented policy and verified default branch is `main`.)_
+- [x] Install Nuxt 3, Tailwind CSS, TypeScript, and linting dependencies via `pnpm`.
+  - 2025-10-04: `@nuxt/tsconfig` removed due to deprecation; install now succeeds with current dependency set.
+- [x] Configure ESLint + Prettier presets aligned with Nuxt/Tailwind best practices.
+- [x] Add `.env.example` with public site URL placeholder.
 
-### useShare
-- [ ] Implement share logic
-- [ ] Handle share state and interactions
+### Modular Scaffolding
 
-### useStats
-- [ ] Collect game statistics
-- [ ] Provide stats for game analysis
+> ℹ️ 2025-10-04: Creating baseline Nuxt folder structure and stubbing core components/layout.
 
-## Utilities
-### Wordlist
-- [ ] Create wordlist utility
-- [ ] Implement word validation logic
+- [x] Create folder structure exactly as defined in `project_planned.md` §1. _(Verified 2025-10-04 against plan §1.)_
+- [x] Set up baseline layout in `src/layouts/default.vue` with dark theme shell.
+- [x] Stub out placeholder components (`CoddleBoard.vue`, `Keyboard.vue`, `Modal.vue`, `Tile.vue`, `ShareButton.vue`).
 
-### Date
-- [ ] Create date utility
-- [ ] Implement date formatting
+---
 
-### SEO
-- [ ] Create SEO utility
-- [ ] Implement SEO management
+## Phase 1 – Game Loop (Day 0.5-1.5)
 
-## Content Pages
-- [ ] Create main game page
-- [ ] Create about page
-- [ ] Create leaderboard page
+### Components & UI
 
-## Styling with Animations
-- [ ] Define styling guidelines
-- [ ] Implement CSS animations for components
+- [x] Implement `CoddleBoard.vue` grid rendering with responsive tile sizing. _(2025-10-04: Board now consumes game state, renders Tile components, and exposes animation hooks.)_
+- [x] Implement `Tile.vue` with state-driven styling + animation hooks. _(2025-10-04: Added status classes, accessibility labels, and CSS keyframes.)_
+- [x] Implement `Keyboard.vue` (virtual keys + keyboard events). _(2025-10-04: Keyboard now highlights hints and listens for physical key presses.)_
+- [x] Implement `Modal.vue` with slot-based content for win/lose/help. _(2025-10-04: Added footer slot, backdrop close, and ESC support.)_
+- [x] Implement `ShareButton.vue` hooking into composable logic. _(2025-10-04: Button reflects share status/pending state from `useShare`.)_
 
-## Scripts
-### gen-wordlist
-- [ ] Implement script to generate wordlist
+### Composables & State
 
-### validate-words
-- [ ] Implement script to validate words
+- [x] Build `useGame.ts` state machine with localStorage persistence keyed by UTC date. _(Previously implemented; 2025-10-04: Validated integration with board, keyboard, and share logic.)_
+- [x] Build `useShare.ts` (emoji grid + clipboard handling). _(2025-10-04: Added composable producing share text and clipboard/share flows.)_
+- [x] Stub `useStats.ts` returning tracked metrics (v1 storage only). _(2025-10-04: Added localStorage-backed stats tracker with win-rate helpers.)_
 
-### gen-sitemap
-- [ ] Implement script to generate sitemap
+### Utilities & Data
 
-## SEO Files
-- [ ] Create robots.txt
-- [ ] Create sitemap.xml
+- [x] Implement `src/utils/wordlist.ts` loading from `static-data/words.json`. _(Previously shipped; 2025-10-04: Verified helper exports support game loop.)_
+- [x] Implement `src/utils/date.ts` for UTC helpers. _(Previously shipped; 2025-10-04: Confirmed UTC helpers power word rotation.)_
+- [x] Create placeholder `static-data/words.json` generated by script output. _(Previously shipped; 2025-10-04: Confirmed JSON feeds wordlist utility.)_
 
-## Testing Checklist
-- [ ] Write unit tests for components
-- [ ] Write integration tests for game logic
+---
 
-## Deployment Steps
-- [ ] Set up CI/CD pipeline
-- [ ] Configure hosting environment
+## Phase 2 – Polish & Shareability (Day 1.5-2)
 
-## Launch Preparation Tasks
-- [ ] Finalize marketing materials
-- [ ] Prepare launch announcement
-- [ ] Conduct final testing and QA
+- [x] Implement flip/shake/bounce animations in `Tile.vue` + `CoddleBoard.vue`. _(2025-10-04: Added animation state machine with Tailwind-powered keyframes.)_
+- [x] Style virtual keyboard with state-aware key colors. _(2025-10-04: Keyboard now maps hint scores to contextual styling and listens to physical keys.)_
+- [x] Implement `Modal` variants (win, lose, help, stats placeholder). _(2025-10-04: Help, win, and lose modals wired with contextual messaging and footer actions.)_
+- [x] Wire share workflow end-to-end (useShare + ShareButton + modals). _(2025-10-04: Share composable drives button state, clipboard/web share with modal integration.)_
+- [x] Add dark-mode friendly Tailwind theme tokens in `tailwind.config.js`. _(2025-10-04: Defined brand/tile palettes powering dark-first styling.)_
+
+---
+
+## Phase 3 – Launch Readiness (Day 2)
+
+### SEO & Content
+
+- [ ] Populate meta/OG/JSON-LD via `src/utils/seo.ts` helper.
+- [ ] Create `/pages/index.vue` game page referencing composables.
+- [ ] Create `/pages/about.vue` with how-to-play content.
+- [ ] Add `/public/robots.txt` and auto-generated `/public/sitemap.xml` placeholder.
+
+### Scripts & Automation
+
+- [ ] Implement `scripts/gen-wordlist.js` scraping pipeline per plan §5.
+- [ ] Implement `scripts/validate-words.js` integrity checks.
+- [ ] Implement `scripts/gen-sitemap.js` hooking into deployment pipeline.
+- [ ] Add npm scripts for lint, typecheck, wordlist, sitemap, deploy.
+
+### Documentation & Ops
+
+- [ ] Update `README.md` with installation, scripts, and feature table.
+- [ ] Document deployment workflow in `docs/DEPLOYMENT.md` (pnpm-first, Vercel CLI).
+- [ ] Refresh `docs/AI-CONTEXT.md` with latest architecture + AI operating notes.
+- [ ] Confirm ROADMAP/TODO/CHANGELOG cross-references are current.
+
+---
+
+## QA & Validation
+
+- [ ] Write unit tests for `useGame.ts` happy-path + edge cases.
+- [ ] Write component tests for `CoddleBoard.vue` interaction states.
+- [ ] Run manual QA checklist (win, loss, invalid word, keyboard input).
+- [ ] Capture Lighthouse mobile score ≥ 95 and record in `CHANGELOG.md`.
+
+---
+
+## Distribution Prep
+
+- [ ] Draft launch messaging (HN, Reddit, Twitter) and store in `/docs/launch/` (create folder).
+- [ ] Prepare gameplay GIF for social sharing.
+- [ ] Schedule posting timeline per `project_planned.md` §11.
+
+---
+
+## v1.5 Validation Backlog Seeds (Do Not Start Until Trigger Met)
+
+- [ ] Define analytics event schema for Plausible integration.
+- [ ] Outline stats page data model in `/docs/validation-notes.md`.
+- [ ] Research audio asset requirements and licensing.
+
+---
+
+## Recurring Ops
+
+- [ ] At session start, re-read `docs/AI-CONTEXT.md` and update this file with planned tasks.
+- [ ] After completing tasks, append dated entry to `CHANGELOG.md`.
+- [ ] Keep `ROADMAP.md` mini-phase statuses in sync with TODO progress.
+- [ ] Verify docs (`README.md`, `DEPLOYMENT.md`, `AI-CONTEXT.md`) still reflect build reality after each major change.

@@ -5,11 +5,27 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
+
 - Initial project structure
 - README.md with project overview
 - ROADMAP.md with version-gated features
 - TODO.md with comprehensive task checklist
 - CHANGELOG.md for tracking all changes
+- `docs/AGENTS.md` quick-reference operating guide for AI collaborators
+- Nuxt 3 project scaffolding (`package.json`, `nuxt.config.ts`, Tailwind/PostCSS configs)
+- Baseline dark layout shell and placeholder game components
+- Supporting configs: ESLint, Prettier, TypeScript, `.env.example`, expanded `.gitignore`
+- Phase 1 game loop: interactive board, tile, keyboard, share button, and stats/share composables.
+
+### Changed
+
+- Reframed `ROADMAP.md` with context anchors and mini-phase breakdown per version.
+- Replaced `TODO.md` with phased, modular task matrix aligned to golden rules.
+- Expanded `docs/AI-CONTEXT.md` into an AI operating playbook with sync instructions.
+- Updated `docs/DEPLOYMENT.md` to match pnpm workflow and pre-deploy checklist.
+- Recorded dependency installation blocker (public registry ENOTFOUND for `@nuxt/tsconfig`) for follow-up.
+- Documented the Conventional Commits policy in `docs/AI-CONTEXT.md` and reconciled Phase 0 checklist completion notes in `TODO.md`.
+- Wired the default layout help control and homepage to the new Phase 1 game loop, share workflow, and player stats UI.
 
 ## [1.0.0] - TBD
 
@@ -17,6 +33,7 @@ All notable changes to this project will be documented in this file.
 **Target Launch:** October 6, 2025
 
 ### Planned Features (v1.0 MVP)
+
 - Game board with 6×5 grid
 - Virtual QWERTY keyboard
 - Daily word from wordlist (UTC-based rotation)
