@@ -18,6 +18,9 @@ All notable changes to this project will be documented in this file.
 - Phase 1 game loop: interactive board, tile, keyboard, share button, and stats/share composables.
 - Phase 3 launch readiness: SEO helper (`src/utils/seo.ts`), structured data wiring, `/pages/about.vue`, and social share image asset.
 - Automation scripts for wordlist generation, validation, and sitemap creation with corresponding pnpm commands.
+- Automated QA coverage: Vitest suites for `useGame` composable and `CoddleBoard` component.
+- QA documentation: `docs/QA-REPORT.md` capturing manual scenario outcomes, automated evidence, and audit plan.
+- Lighthouse CI workflow: `lighthouserc.json`, `pnpm run lighthouse:mobile`, and `@lhci/cli` dev dependency.
 
 ### Changed
 
@@ -29,6 +32,9 @@ All notable changes to this project will be documented in this file.
 - Documented the Conventional Commits policy in `docs/AI-CONTEXT.md` and reconciled Phase 0 checklist completion notes in `TODO.md`.
 - Wired the default layout help control and homepage to the new Phase 1 game loop, share workflow, and player stats UI.
 - Updated README, deployment guide, AI context, roadmap, and TODO to reflect completed Phase 3 deliverables and new automation steps.
+- Marked QA checklist progress in `TODO.md` and refreshed AI context with validation focus.
+- Added `.lighthouse/` to `.gitignore` and noted remaining manual QA/Lighthouse follow-ups.
+- Extended `docs/AGENTS.md` with QA report + Lighthouse workflow expectations for future sessions.
 
 ## [1.0.0] - TBD
 

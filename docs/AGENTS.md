@@ -14,6 +14,7 @@ This file keeps AI and automation agents aligned with the broader plan documente
    - Make modular changes (components vs. composables vs. utils) one scope at a time.
    - Keep documentation in sync as you go—do not defer edits to the end of a long session.
    - Run lint/typecheck/tests relevant to the touched scope.
+   - When working on release readiness, capture evidence in `docs/QA-REPORT.md` and run `pnpm run lighthouse:mobile` after a production build.
 3. **Close the Loop**
    - Tick completed items in `TODO.md` and note any follow-up tasks.
    - Append a dated summary to `CHANGELOG.md` (include validation notes).

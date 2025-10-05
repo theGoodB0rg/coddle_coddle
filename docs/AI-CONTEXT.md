@@ -30,12 +30,12 @@ Example: `feat(composables): add useGame state machine`.
 
 ---
 
-## Current Snapshot (2025-10-04)
+## Current Snapshot (2025-10-05)
 
 - **Version:** v1.0 MVP (In Development)
 - **Target Launch:** October 6, 2025
 - **Status:** Launch readiness (Phase 3) complete — SEO, about page, automation scripts, and docs synced.
-- **Primary Focus:** QA & Validation checklist (tests, Lighthouse) ahead of launch; prep distribution assets.
+- **Primary Focus:** QA & Validation checklist — automated Vitest coverage in place (useGame + CoddleBoard), documented in `docs/QA-REPORT.md`; run physical share-sheet check and scripted Lighthouse audit (`pnpm run lighthouse:mobile`) before launch.
 
 ### Metrics Gatekeepers
 
@@ -146,4 +146,4 @@ Keep the four mutable docs (`ROADMAP`, `TODO`, `CHANGELOG`, `AI-CONTEXT`) synchr
 
 ---
 
-_Last review: 2025-10-04 — update this header whenever the playbook changes._
+_Last review: 2025-10-05 — update this header whenever the playbook changes._

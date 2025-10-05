@@ -15,6 +15,7 @@
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
     "test": "vitest",
+  "lighthouse:mobile": "pnpm run build && pnpm exec lhci autorun --config=./lighthouserc.json",
     "gen-wordlist": "node ./scripts/gen-wordlist.js",
     "validate-words": "node ./scripts/validate-words.js",
     "gen-sitemap": "node ./scripts/gen-sitemap.js",
@@ -29,6 +30,7 @@
     "vue": "^3.5.22"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.15.1",
     "@types/node": "^20.19.19",
     "@typescript-eslint/eslint-plugin": "^8.45.0",
     "@typescript-eslint/parser": "^8.45.0",
