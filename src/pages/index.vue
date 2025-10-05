@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { useState } from '#imports'
+import { useHead, useRuntimeConfig, useState } from 'nuxt/app'
 import { computed, ref, watch } from 'vue'
 import { useGame } from '@/composables/useGame'
 import { useShare } from '@/composables/useShare'
 import { useStats } from '@/composables/useStats'
+import { buildSeoHead, createGameJsonLd, createWebSiteJsonLd } from '@/utils/seo'
 
 const game = useGame()
 const stats = useStats()
@@ -24,6 +25,26 @@ const share = useShare({
   maxGuesses,
   solution: game.solution
 })
+
+const runtimeConfig = useRuntimeConfig()
+const siteUrl = String(runtimeConfig.public.siteUrl ?? 'https://coddle.dev').replace(/\/+$/, '')
+
+useHead(
+  buildSeoHead({
+    path: '/',
+    siteUrl,
+    structuredData: [
+      createGameJsonLd({
+        url: siteUrl,
+        image: `${siteUrl}/social-card.png`
+      }),
+      createWebSiteJsonLd({
+        url: siteUrl,
+        image: `${siteUrl}/social-card.png`
+      })
+    ]
+  })
+)
 
 const keyboardDisabled = computed(() => game.status.value !== 'playing')
 

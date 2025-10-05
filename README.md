@@ -17,14 +17,27 @@ Guess the 5-letter programming term in 6 tries. A new word every day.
 # Install dependencies
 pnpm install
 
-# Generate wordlist (first time only)
+# Generate + validate today's dataset
 pnpm run gen-wordlist
+pnpm run validate-words
+
+# Sync the sitemap before running locally
+pnpm run gen-sitemap
 
 # Start dev server
 pnpm run dev
+```
 
-# Build for production
+Build for production:
+
+```bash
 pnpm run build
+```
+
+Deploy to Vercel with a prebuilt bundle:
+
+```bash
+pnpm run deploy:vercel
 ```
 
 ## 📁 Project Structure
@@ -35,6 +48,20 @@ pnpm run build
 - `/scripts` - Build scripts
 - `/docs` - Documentation
 
+## 🛠️ Available Scripts
+
+| Command                   | Description                                       |
+| ------------------------- | ------------------------------------------------- |
+| `pnpm run dev`            | Launch Nuxt in development mode with HMR          |
+| `pnpm run build`          | Create the production build                       |
+| `pnpm run lint`           | ESLint across `.ts`, `.js`, and `.vue` files      |
+| `pnpm run typecheck`      | Vue/TypeScript type checking (no emit)            |
+| `pnpm run test`           | Run Vitest unit tests                             |
+| `pnpm run gen-wordlist`   | Scrape + curate the 5-letter programming wordlist |
+| `pnpm run validate-words` | Assert structure and quality of `words.json`      |
+| `pnpm run gen-sitemap`    | Generate `public/sitemap.xml` from Nuxt routes    |
+| `pnpm run deploy:vercel`  | Deploy the prebuilt bundle to Vercel              |
+
 ## 🎯 Features
 
 - ✅ Daily coding word puzzle
@@ -42,6 +69,7 @@ pnpm run build
 - ✅ Share results (emoji grid)
 - ✅ Dark mode
 - ✅ localStorage persistence
+- ✅ Server-rendered SEO (meta tags, OG, JSON-LD, sitemap, robots)
 - ⏳ Stats tracking (v1.5)
 - ⏳ Leaderboards (v2.0)
 - ⏳ Multiplayer mode (v3.0)

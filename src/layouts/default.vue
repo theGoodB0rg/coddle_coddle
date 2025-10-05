@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useState } from '#imports'
+import { useState } from 'nuxt/app'
 
 const helpModalOpen = useState<boolean>('coddle:ui:help', () => false)
 

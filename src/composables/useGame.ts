@@ -1,4 +1,4 @@
-import { useState } from '#imports'
+import { useState } from 'nuxt/app'
 import { computed, ref, watch } from 'vue'
 import { getUTCDateKey, toStartOfUTCDay } from '@/utils/date'
 import { getTodayWord, isValidWord, WordEntry } from '@/utils/wordlist'

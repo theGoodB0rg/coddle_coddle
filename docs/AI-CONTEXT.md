@@ -34,8 +34,8 @@ Example: `feat(composables): add useGame state machine`.
 
 - **Version:** v1.0 MVP (In Development)
 - **Target Launch:** October 6, 2025
-- **Status:** Foundation complete on paper; implementation pending for most modules.
-- **Primary Focus:** Phase 0–3 tasks outlined in `TODO.md` (Foundation → Game Loop → Polish → Launch Readiness).
+- **Status:** Launch readiness (Phase 3) complete — SEO, about page, automation scripts, and docs synced.
+- **Primary Focus:** QA & Validation checklist (tests, Lighthouse) ahead of launch; prep distribution assets.
 
 ### Metrics Gatekeepers
 
@@ -78,10 +78,10 @@ Example: `feat(composables): add useGame state machine`.
 - `src/composables/useStats.ts` – placeholder for streaks/win rate (v1 instrumentation only).
 - `src/utils/wordlist.ts` – word cycling logic based on UTC offset.
 - `src/utils/date.ts` – UTC string/day number helpers.
-- `src/utils/seo.ts` – builds meta tags + JSON-LD payloads.
-- `scripts/gen-wordlist.js` – scrapes/cleans 5-letter coding terms.
-- `scripts/validate-words.js` – asserts wordlist integrity.
-- `scripts/gen-sitemap.js` – outputs sitemap at build.
+- `src/utils/seo.ts` – builds meta tags + JSON-LD payloads (homepage + about hooked in).
+- `scripts/gen-wordlist.js` – scrapes/cleans 5-letter coding terms (Wikipedia, MDN, Dev.to, Stack Overflow).
+- `scripts/validate-words.js` – asserts wordlist integrity (structure, duplicates, difficulty bounds).
+- `scripts/gen-sitemap.js` – outputs sitemap at build time from Nuxt pages.
 
 ---
 

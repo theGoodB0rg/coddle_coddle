@@ -19,20 +19,14 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: 'Coddle — Daily Coding Word Game',
-      titleTemplate: '%s · Coddle — Daily Coding Word Game',
+      title: 'Coddle – Daily Coding Word Game',
+      titleTemplate: '%s · Coddle',
       htmlAttrs: {
         lang: 'en'
       },
       meta: [
         { charset: 'utf-8' },
-        { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-        {
-          name: 'description',
-          content: 'Guess the 5-letter programming term in 6 tries. New puzzle every UTC day.'
-        },
-        { property: 'og:type', content: 'website' },
-        { property: 'og:site_name', content: 'Coddle' }
+        { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' }
       ],
       link: [{ rel: 'icon', type: 'image/png', href: '/favicon.png' }]
     }

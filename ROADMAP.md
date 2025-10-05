@@ -36,10 +36,10 @@ Version-gated feature development based on user metrics and validation.
    - [x] Share functionality (emoji grid + URL)
    - [x] Responsive mobile-first design
 4. **Launch Readiness (Day 2)**
-   - [ ] Basic SEO (meta tags, OG, JSON-LD)
-   - [ ] Sitemap.xml + robots.txt
-   - [ ] About page (how to play)
-   - [ ] Automated wordlist generation
+   - [x] Basic SEO (meta tags, OG, JSON-LD)
+   - [x] Sitemap.xml + robots.txt
+   - [x] About page (how to play)
+   - [x] Automated wordlist generation
    - [x] Dark mode (default, no toggle needed)
 
 **Success Metric:** 500+ daily active users within 30 days

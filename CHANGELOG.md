@@ -16,6 +16,8 @@ All notable changes to this project will be documented in this file.
 - Baseline dark layout shell and placeholder game components
 - Supporting configs: ESLint, Prettier, TypeScript, `.env.example`, expanded `.gitignore`
 - Phase 1 game loop: interactive board, tile, keyboard, share button, and stats/share composables.
+- Phase 3 launch readiness: SEO helper (`src/utils/seo.ts`), structured data wiring, `/pages/about.vue`, and social share image asset.
+- Automation scripts for wordlist generation, validation, and sitemap creation with corresponding pnpm commands.
 
 ### Changed
 
@@ -26,6 +28,7 @@ All notable changes to this project will be documented in this file.
 - Recorded dependency installation blocker (public registry ENOTFOUND for `@nuxt/tsconfig`) for follow-up.
 - Documented the Conventional Commits policy in `docs/AI-CONTEXT.md` and reconciled Phase 0 checklist completion notes in `TODO.md`.
 - Wired the default layout help control and homepage to the new Phase 1 game loop, share workflow, and player stats UI.
+- Updated README, deployment guide, AI context, roadmap, and TODO to reflect completed Phase 3 deliverables and new automation steps.
 
 ## [1.0.0] - TBD
 

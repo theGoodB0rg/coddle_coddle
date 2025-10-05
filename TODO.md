@@ -69,24 +69,24 @@
 
 ### SEO & Content
 
-- [ ] Populate meta/OG/JSON-LD via `src/utils/seo.ts` helper.
-- [ ] Create `/pages/index.vue` game page referencing composables.
-- [ ] Create `/pages/about.vue` with how-to-play content.
-- [ ] Add `/public/robots.txt` and auto-generated `/public/sitemap.xml` placeholder.
+- [x] Populate meta/OG/JSON-LD via `src/utils/seo.ts` helper. _(2025-10-04: Added SEO utility + wired homepage/about pages with structured data.)_
+- [x] Create `/pages/index.vue` game page referencing composables. _(2025-10-04: Page now consumes SEO helper and structured data.)_
+- [x] Create `/pages/about.vue` with how-to-play content. _(2025-10-04: Added fully styled instructions page with SEO metadata.)_
+- [x] Add `/public/robots.txt` and auto-generated `/public/sitemap.xml` placeholder. _(2025-10-04: Generated sitemap via script + ensured robots references canonical URL.)_
 
 ### Scripts & Automation
 
-- [ ] Implement `scripts/gen-wordlist.js` scraping pipeline per plan §5.
-- [ ] Implement `scripts/validate-words.js` integrity checks.
-- [ ] Implement `scripts/gen-sitemap.js` hooking into deployment pipeline.
-- [ ] Add npm scripts for lint, typecheck, wordlist, sitemap, deploy.
+- [x] Implement `scripts/gen-wordlist.js` scraping pipeline per plan §5. _(2025-10-04: Aggregates Wikipedia, MDN, Dev.to, StackOverflow sources with scoring + fallbacks.)_
+- [x] Implement `scripts/validate-words.js` integrity checks. _(2025-10-04: Validates structure, duplicates, difficulty bounds.)_
+- [x] Implement `scripts/gen-sitemap.js` hooking into deployment pipeline. _(2025-10-04: Generates sitemap from Nuxt routes with canonical URLs.)_
+- [x] Add npm scripts for lint, typecheck, wordlist, sitemap, deploy. _(2025-10-04: Added validate/sitemap/deploy commands to package scripts.)_
 
 ### Documentation & Ops
 
-- [ ] Update `README.md` with installation, scripts, and feature table.
-- [ ] Document deployment workflow in `docs/DEPLOYMENT.md` (pnpm-first, Vercel CLI).
-- [ ] Refresh `docs/AI-CONTEXT.md` with latest architecture + AI operating notes.
-- [ ] Confirm ROADMAP/TODO/CHANGELOG cross-references are current.
+- [x] Update `README.md` with installation, scripts, and feature table. _(2025-10-04: Documented new automation flow + deploy command.)_
+- [x] Document deployment workflow in `docs/DEPLOYMENT.md` (pnpm-first, Vercel CLI). _(2025-10-04: Added deploy helper guidance.)_
+- [x] Refresh `docs/AI-CONTEXT.md` with latest architecture + AI operating notes. _(2025-10-04: Snapshot now reflects Phase 3 completion.)_
+- [x] Confirm ROADMAP/TODO/CHANGELOG cross-references are current. _(2025-10-04: Updated cross docs and recorded progress.)_
 
 ---
 
