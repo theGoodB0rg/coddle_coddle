@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coddle Interaction Test</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #1a1a1a;
+      color: #fff;
+    }
+    .test-section {
+      margin: 30px 0;
+      padding: 20px;
+      background: #2a2a2a;
+      border-radius: 8px;
+    }
+    button {
+      padding: 12px 24px;
+      margin: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 10px;
+      padding: 10px;
+      background: #333;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+    .success { color: #4CAF50; }
+    .error { color: #f44336; }
+    .info { color: #2196F3; }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px 0;
+      width: 300px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔍 Coddle Interaction Test Suite</h1>
+  <p>This page tests basic browser interaction capabilities.</p>
+
+  <div class="test-section">
+    <h2>1. Click Test</h2>
+    <button id="clickTest">Click Me!</button>
+    <div id="clickResult" class="result">Waiting for click...</div>
+  </div>
+
+  <div class="test-section">
+    <h2>2. Keyboard Test</h2>
+    <p>Press any key on your keyboard:</p>
+    <input type="text" id="keyboardInput" placeholder="Type here...">
+    <div id="keyboardResult" class="result">Waiting for keyboard input...</div>
+  </div>
+
+  <div class="test-section">
+    <h2>3. Global Keyboard Listener Test</h2>
+    <p>Click anywhere on this page and press a key:</p>
+    <div id="globalKeyResult" class="result">Waiting for key press...</div>
+  </div>
+
+  <div class="test-section">
+    <h2>4. Focus Test</h2>
+    <button id="focusTest">Test Focus</button>
+    <div id="focusResult" class="result">Click button to test focus</div>
+  </div>
+
+  <div class="test-section">
+    <h2>5. Event Propagation Test</h2>
+    <div style="padding: 20px; background: #444; cursor: pointer;" id="outerDiv">
+      Outer Div (click me)
+      <div style="padding: 20px; background: #555; margin: 10px;" id="innerDiv">
+        Inner Div (click me)
+      </div>
+    </div>
+    <div id="propagationResult" class="result">Click the divs above</div>
+  </div>
+
+  <div class="test-section">
+    <h2>6. Browser Info</h2>
+    <div id="browserInfo" class="result"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>7. Open Your Actual App</h2>
+    <p>If these tests work, but your app doesn't:</p>
+    <button onclick="window.open('http://localhost:3000', '_blank')">
+      Open Coddle (localhost:3000)
+    </button>
+    <button onclick="window.open('http://localhost:3001', '_blank')">
+      Open Coddle (localhost:3001)
+    </button>
+  </div>
+
+  <script>
+    // Test 1: Click
+    let clickCount = 0;
+    document.getElementById('clickTest').addEventListener('click', () => {
+      clickCount++;
+      document.getElementById('clickResult').innerHTML = 
+        `<span class="success">✅ Click detected! Count: ${clickCount}</span>`;
+    });
+
+    // Test 2: Keyboard input
+    const keyboardInput = document.getElementById('keyboardInput');
+    keyboardInput.addEventListener('input', (e) => {
+      document.getElementById('keyboardResult').innerHTML = 
+        `<span class="success">✅ Typing works! Value: "${e.target.value}"</span>`;
+    });
+
+    keyboardInput.addEventListener('keydown', (e) => {
+      document.getElementById('keyboardResult').innerHTML = 
+        `<span class="info">⌨️ Key pressed: "${e.key}" (code: ${e.code})</span>`;
+    });
+
+    // Test 3: Global keyboard listener
+    document.addEventListener('keydown', (e) => {
+      if (e.target !== keyboardInput) {
+        document.getElementById('globalKeyResult').innerHTML = 
+          `<span class="success">✅ Global keydown: "${e.key}" (code: ${e.code})</span>`;
+      }
+    });
+
+    // Test 4: Focus
+    document.getElementById('focusTest').addEventListener('click', () => {
+      const hasFocus = document.hasFocus();
+      const activeEl = document.activeElement.tagName;
+      document.getElementById('focusResult').innerHTML = 
+        `<span class="${hasFocus ? 'success' : 'error'}">
+          Document focus: ${hasFocus}<br>
+          Active element: ${activeEl}
+        </span>`;
+    });
+
+    // Test 5: Event propagation
+    let propagationLog = [];
+    document.getElementById('outerDiv').addEventListener('click', (e) => {
+      propagationLog.push('Outer div clicked');
+      updatePropagationResult();
+    });
+    
+    document.getElementById('innerDiv').addEventListener('click', (e) => {
+      propagationLog.push('Inner div clicked');
+      e.stopPropagation(); // Stop to test if propagation works
+      updatePropagationResult();
+    });
+
+    function updatePropagationResult() {
+      document.getElementById('propagationResult').innerHTML = 
+        `<span class="success">✅ Events detected:<br>${propagationLog.join('<br>')}</span>`;
+    }
+
+    // Test 6: Browser info
+    document.getElementById('browserInfo').innerHTML = `
+      <span class="info">
+        <strong>User Agent:</strong> ${navigator.userAgent}<br>
+        <strong>Platform:</strong> ${navigator.platform}<br>
+        <strong>Language:</strong> ${navigator.language}<br>
+        <strong>Viewport:</strong> ${window.innerWidth}x${window.innerHeight}<br>
+        <strong>Touch Enabled:</strong> ${('ontouchstart' in window) || (navigator.maxTouchPoints > 0)}<br>
+        <strong>Pointer Events:</strong> ${window.PointerEvent ? 'Supported' : 'Not supported'}
+      </span>
+    `;
+
+    console.log('✅ Test page loaded successfully');
+    console.log('All event listeners registered');
+  </script>
+</body>
+</html>

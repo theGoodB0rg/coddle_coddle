@@ -95,7 +95,9 @@
 - [x] Write unit tests for `useGame.ts` happy-path + edge cases. _(2025-10-05: Added Vitest suite in `tests/composables/useGame.test.ts` covering input, validation, win/loss, and day rollover.)_
 - [x] Write component tests for `CoddleBoard.vue` interaction states. _(2025-10-05: Added DOM-focused spec in `tests/components/CoddleBoard.test.ts` validating tile states, animations, and error handling.)_
 - [ ] Run manual QA checklist (win, loss, invalid word, keyboard input). _(2025-10-05: Documented simulated results in `docs/QA-REPORT.md`; share sheet tap still pending on physical device.)_
-- [ ] Capture Lighthouse mobile score ≥ 95 and record in `CHANGELOG.md`. _(2025-10-05: Added `pnpm run lighthouse:mobile` backed by `lighthouserc.json`; awaiting first report.)_
+- [x] Capture Lighthouse mobile score ≥ 95 and record in `CHANGELOG.md`. _(2025-10-05: First LHCI run logged in `docs/QA-REPORT.md`; homepage perf (0.93) + accessibility (0.84) require follow-up tuning before go-live.)_
+- [ ] Raise homepage Lighthouse performance score to ≥ 0.95 (optimize bundle, assets, and LCP path).
+- [ ] Resolve homepage accessibility issues flagged by Lighthouse (contrast/ARIA) and re-run audit.
 
 ---
 

@@ -21,6 +21,7 @@ All notable changes to this project will be documented in this file.
 - Automated QA coverage: Vitest suites for `useGame` composable and `CoddleBoard` component.
 - QA documentation: `docs/QA-REPORT.md` capturing manual scenario outcomes, automated evidence, and audit plan.
 - Lighthouse CI workflow: `lighthouserc.json`, `pnpm run lighthouse:mobile`, and `@lhci/cli` dev dependency.
+- `pnpm run preview:ci` helper for Lighthouse, plus first audit scores captured (home: Perf 0.93, A11y 0.84; about: Perf 0.97, A11y 0.91).
 
 ### Changed
 
@@ -33,7 +34,7 @@ All notable changes to this project will be documented in this file.
 - Wired the default layout help control and homepage to the new Phase 1 game loop, share workflow, and player stats UI.
 - Updated README, deployment guide, AI context, roadmap, and TODO to reflect completed Phase 3 deliverables and new automation steps.
 - Marked QA checklist progress in `TODO.md` and refreshed AI context with validation focus.
-- Added `.lighthouse/` to `.gitignore` and noted remaining manual QA/Lighthouse follow-ups.
+- Added `.lighthouse/` and `.lighthouseci/` to `.gitignore`, noted outstanding homepage Perf/A11y tuning.
 - Extended `docs/AGENTS.md` with QA report + Lighthouse workflow expectations for future sessions.
 
 ## [1.0.0] - TBD

@@ -31,18 +31,27 @@ Artifacts: test output and build logs stored in session transcript (see automati
 
 ---
 
-## 3. Lighthouse Mobile Audit Plan
+## 3. Lighthouse Mobile Audit
 
-- Run `pnpm run lighthouse:mobile` after a successful build. Script performs `pnpm build` + `lhci autorun` using `lighthouserc.json`.
-- Target scores (warn threshold enforced in config): Performance ≥ 0.95, SEO ≥ 0.95, Accessibility ≥ 0.90, Best Practices ≥ 0.90.
-- Reports stored in `.lighthouse/` (ignored by git) with timestamped HTML files. Record latest score summary in this report and `CHANGELOG.md` once collected.
+- **Command:** `pnpm exec lhci autorun --config=./lighthouserc.json` (run after `pnpm build`).
+- **Server launch:** `pnpm run preview:ci` (spawned automatically by LHCI on port 3000).
+- **Reports:** Saved under `.lighthouse/` (HTML + JSON manifest).
+
+### Latest Results — 2025-10-05
+
+| Route | Performance | Accessibility | Best Practices | SEO | Notes |
+| ----- | ----------- | ------------- | -------------- | --- | ----- |
+| `/` | 0.93 ⚠️ | 0.84 ⚠️ | 0.96 ✅ | 1.00 ✅ | Tune LCP (main bundle ~171 kB) and address color contrast/aria labels before launch. |
+| `/about` | 0.97 ✅ | 0.91 ✅ | 0.96 ✅ | 1.00 ✅ | Meets targets; keep in sync as homepage improvements land. |
+
+> 🎯 Follow-up: Raise homepage Performance ≥ 0.95 and Accessibility ≥ 0.90. Prioritize image/font optimizations and contrast fixes in the next iteration.
 
 ---
 
 ## 4. Open Issues & Follow-ups
 
 1. **Share sheet manual confirmation** – pending real-device walkthrough.
-2. **Lighthouse audit execution** – run scripted audit and capture metrics before launch (see §3).
+2. **Homepage Lighthouse improvements** – address performance/accessibility deltas noted above, then re-run audit.
 3. **Regression cadence** – integrate QA checklist into pre-release pipeline (lint, typecheck, tests, build, Lighthouse).
 
 ---

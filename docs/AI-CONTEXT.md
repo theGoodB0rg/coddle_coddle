@@ -35,7 +35,7 @@ Example: `feat(composables): add useGame state machine`.
 - **Version:** v1.0 MVP (In Development)
 - **Target Launch:** October 6, 2025
 - **Status:** Launch readiness (Phase 3) complete — SEO, about page, automation scripts, and docs synced.
-- **Primary Focus:** QA & Validation checklist — automated Vitest coverage in place (useGame + CoddleBoard), documented in `docs/QA-REPORT.md`; run physical share-sheet check and scripted Lighthouse audit (`pnpm run lighthouse:mobile`) before launch.
+- **Primary Focus:** QA & Validation checklist — automated Vitest coverage in place; first Lighthouse run logged (home Perf 0.93, A11y 0.84). Next: improve homepage performance/accessibility, rerun audit, and complete physical share-sheet check.
 
 ### Metrics Gatekeepers
 

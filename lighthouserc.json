@@ -1,11 +1,29 @@
 {
   "ci": {
     "collect": {
-      "staticDistDir": ".output/public",
+      "url": [
+        "http://127.0.0.1:3000/",
+        "http://127.0.0.1:3000/about"
+      ],
+  "startServerCommand": "pnpm run preview:ci",
+      "startServerReadyPattern": "Listening on",
       "isSinglePageApplication": false,
       "numberOfRuns": 1,
       "settings": {
-        "preset": "mobile"
+        "formFactor": "mobile",
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "screenEmulation": {
+          "mobile": true,
+          "width": 360,
+          "height": 640,
+          "deviceScaleFactor": 3,
+          "disabled": false
+        }
       }
     },
     "assert": {

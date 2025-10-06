@@ -157,30 +157,34 @@ watch(
 
     <section class="flex flex-col items-center gap-6">
       <CoddleBoard
-        :rows="maxGuesses"
-        :columns="maxLetters"
-        :guesses="game.guesses"
-        :evaluations="game.evaluations"
-        :current-guess="game.currentGuess"
-        :submission-error="game.submissionError"
-        :status="game.status"
-        :last-submitted-guess="game.lastSubmittedGuess"
+        :rows="maxGuesses.value"
+        :columns="maxLetters.value"
+        :guesses="game.guesses.value"
+        :evaluations="game.evaluations.value"
+        :current-guess="game.currentGuess.value"
+        :submission-error="game.submissionError.value"
+        :status="game.status.value"
+        :last-submitted-guess="game.lastSubmittedGuess.value"
       />
 
       <p v-if="submissionMessage" class="text-sm font-medium text-amber-400" role="status">
         {{ submissionMessage }}
       </p>
 
-      <Keyboard :hints="game.keyboardHints" :disabled="keyboardDisabled" @press="handleKeyPress" />
+      <Keyboard
+        :hints="game.keyboardHints.value"
+        :disabled="keyboardDisabled.value"
+        @press="handleKeyPress"
+      />
     </section>
 
     <section class="flex flex-col items-center gap-3 text-center">
       <p class="text-xs uppercase tracking-widest text-slate-500">Share your result</p>
       <ShareButton
-        :status="share.shareStatus"
-        :pending="share.pending"
-        :disabled="shareDisabled"
-        :message="shareMessage"
+        :status="share.shareStatus.value"
+        :pending="share.pending.value"
+        :disabled="shareDisabled.value"
+        :message="shareMessage.value"
         @share="triggerShare"
       />
     </section>
@@ -225,10 +229,10 @@ watch(
       </p>
       <template #footer>
         <ShareButton
-          :status="share.shareStatus"
-          :pending="share.pending"
-          :disabled="shareDisabled"
-          :message="shareMessage"
+          :status="share.shareStatus.value"
+          :pending="share.pending.value"
+          :disabled="shareDisabled.value"
+          :message="shareMessage.value"
           @share="triggerShare"
         />
       </template>
@@ -241,10 +245,10 @@ watch(
       </p>
       <template #footer>
         <ShareButton
-          :status="share.shareStatus"
-          :pending="share.pending"
-          :disabled="shareDisabled"
-          :message="shareMessage"
+          :status="share.shareStatus.value"
+          :pending="share.pending.value"
+          :disabled="shareDisabled.value"
+          :message="shareMessage.value"
           @share="triggerShare"
         />
       </template>
