@@ -59,32 +59,49 @@ export function useShare(options: UseShareOptions) {
 
     return options.attempts.value
       .map((idx) => (idx === correctIndex ? '🟩' : '🟥'))
-      .join('')
+      .join(' ')
   })
 
   const shareText = computed(() => {
     if (!isReady.value) return ''
 
-    const sections: string[] = []
+    const lines: string[] = []
     const title = options.challenge.value.title
+    const num = dayNumber.value.toString().padStart(3, '0')
+    const used = options.attempts.value.length
+    const max = options.maxAttempts.value
 
-    sections.push(
-      `Coddle #${dayNumber.value.toString().padStart(3, '0')} ${resultEmoji.value} ${attemptLabel.value}`
-    )
+    // Line 1: Clean header
+    lines.push(`🎯 Coddle #${num}`)
 
+    // Line 2: Title in quotes
+    lines.push(`"${title}"`)
+
+    // Line 3: Blank separator
+    lines.push('')
+
+    // Line 4: Pips
     if (attemptPips.value) {
-      sections.push(attemptPips.value)
+      lines.push(attemptPips.value)
     }
 
+    // Line 5: Result
     if (options.isCorrect.value) {
-      sections.push(`"${title}" — nailed it!`)
+      if (used === 1) {
+        lines.push('First try! 🧠')
+      } else {
+        lines.push(`Got it in ${used}/${max} 💡`)
+      }
     } else {
-      sections.push(`"${title}" got me 🤯`)
+      lines.push(`Stumped! 🤯`)
     }
 
-    sections.push('', 'https://coddle.dev')
+    // Line 6: CTA + URL
+    lines.push('')
+    lines.push('Think you know your JS? 👇')
+    lines.push('coddle.dev')
 
-    return sections.join('\n')
+    return lines.join('\n')
   })
 
   const disabledReason = computed(() => {

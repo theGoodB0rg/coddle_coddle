@@ -1,6 +1,6 @@
 const MS_PER_DAY = 86_400_000
 
-export const GAME_START_DATE = new Date(Date.UTC(2025, 9, 4))
+export const GAME_START_DATE = new Date(Date.UTC(2026, 1, 14)) // pivot launch: Feb 14, 2026
 
 export function getUTCDateKey(date: Date = new Date()): string {
   const utcYear = date.getUTCFullYear()
