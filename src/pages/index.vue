@@ -112,25 +112,23 @@ watch(
 </script>
 
 <template>
-  <div class="flex flex-col gap-8">
+  <div class="flex flex-col gap-6 sm:gap-8">
     <!-- Header -->
     <section class="text-center">
-      <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">
+      <h1 class="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">
         What does this code output?
       </h1>
-      <p class="mt-2 text-sm text-slate-400">
+      <p class="mt-1.5 text-xs text-slate-400 sm:mt-2 sm:text-sm">
         Daily challenge #{{ share.dayNumber.value }} · Fresh puzzle at 00:00 UTC
       </p>
     </section>
 
     <!-- Code Snippet -->
-    <section class="flex justify-center">
-      <div class="w-full max-w-2xl">
-        <CodeSnippet
-          :code="game.currentChallenge.value.code"
-          :language="game.currentChallenge.value.language"
-        />
-      </div>
+    <section>
+      <CodeSnippet
+        :code="game.currentChallenge.value.code"
+        :language="game.currentChallenge.value.language"
+      />
     </section>
 
     <!-- Attempt Tracker -->
@@ -143,33 +141,29 @@ watch(
     </section>
 
     <!-- Option Grid -->
-    <section class="flex justify-center">
-      <div class="w-full max-w-2xl">
-        <OptionGrid
-          :options="game.currentChallenge.value.options"
-          :attempts="game.attempts.value"
-          :correct-index="game.isRevealed.value ? game.currentChallenge.value.answerIndex : null"
-          :disabled="gameDisabled"
-          @select="handleOptionSelect"
-        />
-      </div>
+    <section>
+      <OptionGrid
+        :options="game.currentChallenge.value.options"
+        :attempts="game.attempts.value"
+        :correct-index="game.isRevealed.value ? game.currentChallenge.value.answerIndex : null"
+        :disabled="gameDisabled"
+        @select="handleOptionSelect"
+      />
     </section>
 
     <!-- Explanation (shown after completion) -->
-    <section v-if="game.isRevealed.value" class="flex justify-center">
-      <div class="w-full max-w-2xl">
-        <Explanation
-          :explanation="game.currentChallenge.value.explanation"
-          :correct-answer="game.currentChallenge.value.options[game.currentChallenge.value.answerIndex]"
-          :title="game.currentChallenge.value.title"
-          :is-correct="game.isCorrect.value"
-        />
-      </div>
+    <section v-if="game.isRevealed.value">
+      <Explanation
+        :explanation="game.currentChallenge.value.explanation"
+        :correct-answer="game.currentChallenge.value.options[game.currentChallenge.value.answerIndex]"
+        :title="game.currentChallenge.value.title"
+        :is-correct="game.isCorrect.value"
+      />
     </section>
 
     <!-- Share -->
     <section v-if="game.isRevealed.value" class="flex flex-col items-center gap-3 text-center">
-      <p class="text-xs uppercase tracking-widest text-slate-500">Share this challenge</p>
+      <p class="text-[10px] uppercase tracking-widest text-slate-500 sm:text-xs">Share this challenge</p>
       <ShareButton
         :status="share.shareStatus.value"
         :pending="share.pending.value"
@@ -181,24 +175,24 @@ watch(
 
     <!-- Stats -->
     <section
-      class="grid grid-cols-2 gap-4 rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:grid-cols-4"
+      class="grid grid-cols-4 gap-2 rounded-xl border border-slate-800 bg-slate-900/60 p-3 sm:gap-4 sm:rounded-2xl sm:p-4"
     >
       <div
         v-for="item in statsItems"
         :key="item.label"
-        class="rounded-lg bg-slate-900/60 p-3 text-center shadow-inner shadow-black/20"
+        class="rounded-lg bg-slate-900/60 px-2 py-2.5 text-center shadow-inner shadow-black/20 sm:p-3"
       >
-        <p class="text-lg font-semibold text-slate-100">{{ item.value }}</p>
-        <p class="text-[11px] uppercase tracking-wide text-slate-500">{{ item.label }}</p>
+        <p class="text-base font-semibold text-slate-100 sm:text-lg">{{ item.value }}</p>
+        <p class="text-[9px] uppercase tracking-wide text-slate-500 sm:text-[11px]">{{ item.label }}</p>
       </div>
     </section>
 
     <!-- Help Modal -->
     <Modal v-model="helpModalOpen" title="How to play">
-      <p class="mb-3">
+      <p class="mb-3 text-sm leading-relaxed sm:text-base">
         Each day you get a short code snippet. Your job: <strong>guess what it outputs</strong>.
       </p>
-      <ul class="space-y-2 text-sm text-slate-300">
+      <ul class="space-y-2.5 text-sm text-slate-300 sm:text-base">
         <li>🎯 Pick from 4 possible answers</li>
         <li>💡 You get 3 attempts per challenge</li>
         <li>✅ Correct answers reveal the explanation</li>
@@ -208,7 +202,7 @@ watch(
       <template #footer>
         <button
           type="button"
-          class="rounded-full border border-slate-600 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-400"
+          class="rounded-full border border-slate-600 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-slate-400"
           @click="helpModalOpen = false"
         >
           Got it
@@ -218,7 +212,7 @@ watch(
 
     <!-- Win Modal -->
     <Modal v-model="winModalOpen" title="Nailed it! 🎯">
-      <p class="text-sm text-slate-300">
+      <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
         You got today&rsquo;s challenge right. Come back tomorrow for a new one.
       </p>
       <template #footer>
@@ -234,7 +228,7 @@ watch(
 
     <!-- Lose Modal -->
     <Modal v-model="loseModalOpen" title="Not this time">
-      <p class="text-sm text-slate-300">
+      <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
         The answer was
         <code class="rounded bg-slate-800/60 px-1.5 py-0.5 text-emerald-300">
           {{ game.currentChallenge.value.options[game.currentChallenge.value.answerIndex] }}

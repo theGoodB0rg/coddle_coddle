@@ -33,7 +33,7 @@ defineProps<{
 
 <style scoped>
 .explanation-wrap {
-  @apply w-full space-y-3 rounded-xl border px-5 py-5;
+  @apply w-full space-y-3 rounded-xl border px-4 py-4 sm:space-y-4 sm:px-5 sm:py-5;
   border-color: rgba(56, 189, 248, 0.12);
   background: linear-gradient(145deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.7) 100%);
   backdrop-filter: blur(8px);
@@ -66,7 +66,7 @@ defineProps<{
 }
 
 .explanation-title {
-  @apply text-base font-semibold text-slate-200;
+  @apply text-base font-semibold text-slate-200 sm:text-lg;
 }
 
 .explanation-til {
@@ -74,7 +74,7 @@ defineProps<{
 }
 
 .explanation-body {
-  @apply text-sm leading-relaxed text-slate-400;
+  @apply text-sm leading-relaxed text-slate-400 sm:text-base;
 }
 
 /* Transition */

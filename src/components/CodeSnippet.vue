@@ -107,7 +107,7 @@ function getTokenClass(type: string): string {
 }
 
 .code-snippet-header {
-  @apply flex items-center gap-3 border-b border-slate-700/40 px-4 py-2.5;
+  @apply flex items-center gap-3 border-b border-slate-700/40 px-3.5 py-2 sm:px-4 sm:py-2.5;
 }
 
 .code-snippet-dots {
@@ -135,9 +135,10 @@ function getTokenClass(type: string): string {
 }
 
 .code-snippet-body {
-  @apply overflow-x-auto px-5 py-4 text-sm leading-relaxed sm:text-base sm:leading-loose;
+  @apply overflow-x-auto px-4 py-3.5 text-[13px] leading-relaxed sm:px-5 sm:py-4 sm:text-base sm:leading-loose;
   font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
   tab-size: 2;
+  min-height: 3.5rem;
 }
 
 .code-snippet-body code {

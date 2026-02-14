@@ -24,7 +24,7 @@ useHead(
 </script>
 
 <template>
-  <div class="prose prose-invert mx-auto max-w-3xl text-slate-300">
+  <div class="about-content">
     <h1>How to Play</h1>
     <p>
       Coddle is a daily challenge where you <strong>guess what a code snippet outputs</strong>.
@@ -58,17 +58,17 @@ useHead(
     </ul>
 
     <h2>Example</h2>
-    <div class="not-prose my-6 rounded-xl border border-slate-700/40 bg-slate-900/60 p-5">
-      <p class="mb-3 text-sm text-slate-400">What does this output?</p>
-      <pre class="mb-4 rounded-lg bg-slate-950/80 px-4 py-3 text-sm"><code class="text-emerald-300">console.log(typeof null)</code></pre>
-      <div class="grid grid-cols-2 gap-2 text-sm">
-        <div class="rounded-lg border border-slate-700/40 bg-slate-900/40 px-3 py-2 text-slate-400">A: "null"</div>
-        <div class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-emerald-300">B: "object" ✅</div>
-        <div class="rounded-lg border border-slate-700/40 bg-slate-900/40 px-3 py-2 text-slate-400">C: "undefined"</div>
-        <div class="rounded-lg border border-slate-700/40 bg-slate-900/40 px-3 py-2 text-slate-400">D: TypeError</div>
+    <div class="example-card">
+      <p class="example-label">What does this output?</p>
+      <pre class="example-code"><code>console.log(typeof null)</code></pre>
+      <div class="example-grid">
+        <div class="example-option">A: "null"</div>
+        <div class="example-option example-correct">B: "object" ✅</div>
+        <div class="example-option">C: "undefined"</div>
+        <div class="example-option">D: TypeError</div>
       </div>
-      <p class="mt-3 text-xs text-slate-500">
-        <span class="text-brand">TIL</span> typeof null returns "object" — a bug from JS's first
+      <p class="example-til">
+        <span class="til-badge">TIL</span> typeof null returns "object" — a bug from JS's first
         implementation that was never fixed.
       </p>
     </div>
@@ -77,7 +77,7 @@ useHead(
     <p>
       After completing a challenge, tap <strong>Share</strong> to copy your result. It includes a
       link to
-      <a href="https://coddle.dev" class="text-emerald-400">coddle.dev</a> so fellow developers can
+      <a href="https://coddle.dev">coddle.dev</a> so fellow developers can
       play along. No spoilers — the share text only shows whether you got it right and how many
       tries it took.
     </p>
@@ -88,8 +88,93 @@ useHead(
       screen-reader labels on all interactive elements.
     </p>
 
-    <p class="mt-8 text-sm text-slate-500">
+    <p class="about-cta">
       Think you know your language quirks? Prove it — one challenge per day.
     </p>
   </div>
 </template>
+
+<style scoped>
+.about-content {
+  @apply mx-auto max-w-3xl;
+}
+
+.about-content h1 {
+  @apply mb-4 text-2xl font-bold tracking-tight text-slate-100 sm:mb-6 sm:text-3xl;
+}
+
+.about-content h2 {
+  @apply mb-3 mt-8 text-lg font-semibold text-slate-200 sm:mt-10 sm:text-xl;
+}
+
+.about-content p {
+  @apply mb-4 text-base leading-relaxed text-slate-300 sm:text-lg sm:leading-relaxed;
+}
+
+.about-content ol,
+.about-content ul {
+  @apply mb-4 space-y-2.5 pl-5 text-base leading-relaxed text-slate-300 sm:space-y-3 sm:pl-6 sm:text-lg;
+}
+
+.about-content ol {
+  @apply list-decimal;
+}
+
+.about-content ul {
+  @apply list-disc;
+}
+
+.about-content li ul {
+  @apply mt-2 mb-0;
+}
+
+.about-content strong {
+  @apply font-semibold text-slate-100;
+}
+
+.about-content a {
+  @apply font-medium text-emerald-400 underline underline-offset-2 transition hover:text-emerald-300;
+}
+
+/* Example card */
+.example-card {
+  @apply my-6 rounded-xl border border-slate-700/40 bg-slate-900/60 p-4 sm:my-8 sm:p-5;
+}
+
+.example-label {
+  @apply mb-3 text-sm text-slate-400 sm:text-base;
+}
+
+.example-code {
+  @apply mb-4 overflow-x-auto rounded-lg bg-slate-950/80 px-4 py-3 text-sm sm:text-base;
+}
+
+.example-code code {
+  @apply text-emerald-300;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+.example-grid {
+  @apply grid grid-cols-2 gap-2 text-sm sm:text-base;
+}
+
+.example-option {
+  @apply rounded-lg border border-slate-700/40 bg-slate-900/40 px-3 py-2.5 text-slate-400;
+}
+
+.example-correct {
+  @apply border-emerald-500/40 bg-emerald-500/10 text-emerald-300;
+}
+
+.example-til {
+  @apply mt-3 text-xs leading-relaxed text-slate-500 sm:text-sm;
+}
+
+.til-badge {
+  @apply mr-1.5 inline-block rounded bg-brand/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-brand sm:text-xs;
+}
+
+.about-cta {
+  @apply mt-8 text-sm text-slate-500 sm:mt-10;
+}
+</style>

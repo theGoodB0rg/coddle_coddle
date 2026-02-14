@@ -88,7 +88,7 @@ const showCorrectHighlight = computed(() => props.disabled && props.correctIndex
 }
 
 .option-card {
-  @apply relative flex items-center gap-3 rounded-xl border px-4 py-3.5 text-left text-sm font-medium transition-all duration-200 sm:text-base;
+  @apply relative flex items-center gap-3 rounded-xl border px-4 py-4 text-left text-sm font-medium transition-all duration-200 sm:px-5 sm:py-4 sm:text-base;
   cursor: pointer;
   outline: none;
 }
@@ -98,7 +98,7 @@ const showCorrectHighlight = computed(() => props.disabled && props.correctIndex
 }
 
 .option-label {
-  @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold uppercase;
+  @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold uppercase sm:h-8 sm:w-8;
   background: rgba(255, 255, 255, 0.06);
 }
 
@@ -108,7 +108,7 @@ const showCorrectHighlight = computed(() => props.disabled && props.correctIndex
 
 .option-text code {
   font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
-  @apply text-sm;
+  @apply text-[13px] sm:text-sm;
 }
 
 /* States */
