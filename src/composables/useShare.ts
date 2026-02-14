@@ -1,7 +1,7 @@
 import { computed, ref } from 'vue'
 import type { ComputedRef } from 'vue'
-import type { GameStatus, LetterScore } from '@/composables/useGame'
-import type { WordEntry } from '@/utils/wordlist'
+import type { ChallengeStatus } from '@/composables/useChallenge'
+import type { Challenge } from '@/utils/challengeBank'
 import { getGameDayIndex, parseUTCDateKey } from '@/utils/date'
 
 export type ShareStatus = 'idle' | 'copied' | 'shared' | 'error'
@@ -17,72 +17,69 @@ type NavigatorWithShare = Navigator & {
 
 interface UseShareOptions {
   dayKey: ComputedRef<string>
-  status: ComputedRef<GameStatus>
-  evaluations: ComputedRef<LetterScore[][]>
-  guesses: ComputedRef<string[]>
-  maxGuesses: ComputedRef<number>
-  solution: ComputedRef<WordEntry>
-}
-
-const evaluationToEmoji: Record<LetterScore, string> = {
-  correct: '🟩',
-  present: '🟨',
-  absent: '⬛'
+  status: ComputedRef<ChallengeStatus>
+  attempts: ComputedRef<number[]>
+  maxAttempts: ComputedRef<number>
+  challenge: ComputedRef<Challenge>
+  isCorrect: ComputedRef<boolean>
 }
 
 export function useShare(options: UseShareOptions) {
   const shareStatus = ref<ShareStatus>('idle')
   const pending = ref(false)
 
-  const isReady = computed(() => options.guesses.value.length > 0)
+  const isReady = computed(() => options.status.value !== 'playing')
 
   const dayNumber = computed(() => {
     const parsedDate = parseUTCDateKey(options.dayKey.value)
     return getGameDayIndex(parsedDate) + 1
   })
 
-  const guessCountLabel = computed(() => {
-    const guessesUsed = options.guesses.value.length
-    if (options.status.value === 'won') {
-      return `${guessesUsed}`
-    }
-    if (options.status.value === 'lost') {
-      return 'X'
-    }
-    return `${guessesUsed || 0}`
+  const resultEmoji = computed(() => {
+    if (options.status.value === 'won') return '✅'
+    if (options.status.value === 'lost') return '❌'
+    return '🎯'
   })
 
-  const emojiGrid = computed(() => {
-    if (!options.evaluations.value.length) {
-      return ''
+  const attemptLabel = computed(() => {
+    const used = options.attempts.value.length
+    if (options.status.value === 'won') {
+      return `${used}/${options.maxAttempts.value}`
     }
+    if (options.status.value === 'lost') {
+      return `X/${options.maxAttempts.value}`
+    }
+    return `${used}/${options.maxAttempts.value}`
+  })
 
-    return options.evaluations.value
-      .map((evaluation) =>
-        evaluation
-          .map((letterScore) => evaluationToEmoji[letterScore] ?? evaluationToEmoji.absent)
-          .join('')
-      )
-      .join('\n')
+  const attemptPips = computed(() => {
+    if (!options.attempts.value.length) return ''
+
+    const correctIndex = options.challenge.value.answerIndex
+
+    return options.attempts.value
+      .map((idx) => (idx === correctIndex ? '🟩' : '🟥'))
+      .join('')
   })
 
   const shareText = computed(() => {
-    if (!isReady.value) {
-      return ''
-    }
+    if (!isReady.value) return ''
 
     const sections: string[] = []
+    const title = options.challenge.value.title
 
     sections.push(
-      `Coddle #${dayNumber.value.toString().padStart(3, '0')} ${guessCountLabel.value}/${options.maxGuesses.value} 💻`
+      `Coddle #${dayNumber.value.toString().padStart(3, '0')} ${resultEmoji.value} ${attemptLabel.value}`
     )
 
-    if (emojiGrid.value) {
-      sections.push('', emojiGrid.value)
+    if (attemptPips.value) {
+      sections.push(attemptPips.value)
     }
 
-    if (options.status.value === 'lost') {
-      sections.push('', `Solution: ${options.solution.value.word}`)
+    if (options.isCorrect.value) {
+      sections.push(`"${title}" — nailed it!`)
+    } else {
+      sections.push(`"${title}" got me 🤯`)
     }
 
     sections.push('', 'https://coddle.dev')
@@ -92,10 +89,7 @@ export function useShare(options: UseShareOptions) {
 
   const disabledReason = computed(() => {
     if (options.status.value === 'playing') {
-      return 'Finish the puzzle to unlock sharing.'
-    }
-    if (!isReady.value) {
-      return 'Make at least one guess to share your progress.'
+      return 'Complete the challenge to unlock sharing.'
     }
     return null
   })

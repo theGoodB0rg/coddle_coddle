@@ -1,0 +1,585 @@
+[
+    {
+        "id": 1,
+        "language": "javascript",
+        "title": "typeof null",
+        "code": "console.log(typeof null)",
+        "options": [
+            "\"null\"",
+            "\"object\"",
+            "\"undefined\"",
+            "TypeError"
+        ],
+        "answerIndex": 1,
+        "difficulty": "medium",
+        "explanation": "typeof null returns \"object\" — a bug from JavaScript's first implementation in 1995. Types were stored as bit flags, and null's tag matched the object tag. It was never fixed for backward compatibility.",
+        "tags": [
+            "types",
+            "gotcha"
+        ]
+    },
+    {
+        "id": 2,
+        "language": "javascript",
+        "title": "Adding arrays",
+        "code": "console.log([] + [])",
+        "options": [
+            "\"\"",
+            "[]",
+            "0",
+            "NaN"
+        ],
+        "answerIndex": 0,
+        "difficulty": "medium",
+        "explanation": "The + operator coerces both arrays to strings via .toString(), which returns \"\" for empty arrays. \"\" + \"\" = \"\".",
+        "tags": [
+            "coercion",
+            "arrays"
+        ]
+    },
+    {
+        "id": 3,
+        "language": "javascript",
+        "title": "NaN identity",
+        "code": "console.log(NaN === NaN)",
+        "options": [
+            "true",
+            "false",
+            "NaN",
+            "TypeError"
+        ],
+        "answerIndex": 1,
+        "difficulty": "easy",
+        "explanation": "NaN is the only value in JavaScript that is not equal to itself. This follows the IEEE 754 floating-point spec. Use Number.isNaN() to check for NaN.",
+        "tags": [
+            "types",
+            "gotcha",
+            "IEEE754"
+        ]
+    },
+    {
+        "id": 4,
+        "language": "javascript",
+        "title": "String math",
+        "code": "console.log(\"5\" - 3)",
+        "options": [
+            "\"53\"",
+            "2",
+            "\"2\"",
+            "NaN"
+        ],
+        "answerIndex": 1,
+        "difficulty": "easy",
+        "explanation": "The - operator only works with numbers, so \"5\" is coerced to the number 5. Then 5 - 3 = 2. Unlike +, the minus operator doesn't trigger string concatenation.",
+        "tags": [
+            "coercion",
+            "operators"
+        ]
+    },
+    {
+        "id": 5,
+        "language": "javascript",
+        "title": "String addition",
+        "code": "console.log(\"5\" + 3)",
+        "options": [
+            "8",
+            "\"53\"",
+            "\"8\"",
+            "NaN"
+        ],
+        "answerIndex": 1,
+        "difficulty": "easy",
+        "explanation": "The + operator prefers string concatenation when either operand is a string. So 3 is coerced to \"3\" and you get \"5\" + \"3\" = \"53\".",
+        "tags": [
+            "coercion",
+            "operators"
+        ]
+    },
+    {
+        "id": 6,
+        "language": "javascript",
+        "title": "Boolean arithmetic",
+        "code": "console.log(true + true + true)",
+        "options": [
+            "3",
+            "\"truetruetrue\"",
+            "true",
+            "NaN"
+        ],
+        "answerIndex": 0,
+        "difficulty": "easy",
+        "explanation": "When used with +, booleans are coerced to numbers: true becomes 1, false becomes 0. So true + true + true = 1 + 1 + 1 = 3.",
+        "tags": [
+            "coercion",
+            "booleans"
+        ]
+    },
+    {
+        "id": 7,
+        "language": "javascript",
+        "title": "Float precision",
+        "code": "console.log(0.1 + 0.2 === 0.3)",
+        "options": [
+            "true",
+            "false",
+            "0.3",
+            "NaN"
+        ],
+        "answerIndex": 1,
+        "difficulty": "medium",
+        "explanation": "0.1 + 0.2 = 0.30000000000000004 in IEEE 754 floating-point arithmetic. This is not a JS bug — it affects every language using float64. Use Math.abs(a - b) < epsilon for comparisons.",
+        "tags": [
+            "numbers",
+            "IEEE754",
+            "gotcha"
+        ]
+    },
+    {
+        "id": 8,
+        "language": "javascript",
+        "title": "Array vs. not-array",
+        "code": "console.log([] == ![])",
+        "options": [
+            "true",
+            "false",
+            "TypeError",
+            "undefined"
+        ],
+        "answerIndex": 0,
+        "difficulty": "hard",
+        "explanation": "![] is false (arrays are truthy). Then [] == false: both sides coerce to numbers. [] becomes 0 (via \"\" → 0), false becomes 0. So 0 == 0 → true.",
+        "tags": [
+            "coercion",
+            "equality",
+            "gotcha"
+        ]
+    },
+    {
+        "id": 9,
+        "language": "javascript",
+        "title": "typeof NaN",
+        "code": "console.log(typeof NaN)",
+        "options": [
+            "\"NaN\"",
+            "\"undefined\"",
+            "\"number\"",
+            "\"object\""
+        ],
+        "answerIndex": 2,
+        "difficulty": "easy",
+        "explanation": "Despite meaning \"Not a Number\", NaN is of type \"number\". It represents an invalid numeric result (e.g., 0/0) but is still a numeric type per IEEE 754.",
+        "tags": [
+            "types",
+            "gotcha"
+        ]
+    },
+    {
+        "id": 10,
+        "language": "javascript",
+        "title": "Array hole",
+        "code": "console.log([1, 2, 3] + [4, 5, 6])",
+        "options": [
+            "[1,2,3,4,5,6]",
+            "\"1,2,34,5,6\"",
+            "[5,7,9]",
+            "NaN"
+        ],
+        "answerIndex": 1,
+        "difficulty": "medium",
+        "explanation": "Arrays are coerced to strings: [1,2,3].toString() = \"1,2,3\" and [4,5,6].toString() = \"4,5,6\". Then string concatenation: \"1,2,3\" + \"4,5,6\" = \"1,2,34,5,6\".",
+        "tags": [
+            "coercion",
+            "arrays"
+        ]
+    },
+    {
+        "id": 11,
+        "language": "javascript",
+        "title": "Banana anomaly",
+        "code": "console.log(\"b\" + \"a\" + +\"a\" + \"a\")",
+        "options": [
+            "\"baa\"",
+            "\"baNaNa\"",
+            "\"baundefineda\"",
+            "NaN"
+        ],
+        "answerIndex": 1,
+        "difficulty": "hard",
+        "explanation": "The unary + on \"a\" produces NaN (can't convert \"a\" to a number). Then string concatenation chains: \"b\" + \"a\" + NaN + \"a\" = \"ba\" + \"NaN\" + \"a\" = \"baNaNa\".",
+        "tags": [
+            "coercion",
+            "meme",
+            "operators"
+        ]
+    },
+    {
+        "id": 12,
+        "language": "javascript",
+        "title": "Void zero",
+        "code": "console.log(void 0)",
+        "options": [
+            "0",
+            "null",
+            "undefined",
+            "NaN"
+        ],
+        "answerIndex": 2,
+        "difficulty": "medium",
+        "explanation": "The void operator evaluates its expression and always returns undefined. void 0 is a reliable way to get undefined, used historically because 'undefined' was overwritable.",
+        "tags": [
+            "operators",
+            "undefined"
+        ]
+    },
+    {
+        "id": 13,
+        "language": "javascript",
+        "title": "parseInt surprise",
+        "code": "console.log(parseInt(\"08\"))",
+        "options": [
+            "0",
+            "8",
+            "NaN",
+            "\"08\""
+        ],
+        "answerIndex": 1,
+        "difficulty": "easy",
+        "explanation": "In modern JavaScript (ES5+), parseInt defaults to base 10. So parseInt(\"08\") = 8. In older engines, it was treated as octal (base 8), making \"08\" invalid and returning 0.",
+        "tags": [
+            "parsing",
+            "numbers"
+        ]
+    },
+    {
+        "id": 14,
+        "language": "javascript",
+        "title": "Map parseInt trap",
+        "code": "console.log([\"1\",\"2\",\"3\"].map(parseInt))",
+        "options": [
+            "[1, 2, 3]",
+            "[1, NaN, NaN]",
+            "[1, 1, 1]",
+            "TypeError"
+        ],
+        "answerIndex": 1,
+        "difficulty": "hard",
+        "explanation": "Array.map passes (element, index) to the callback. parseInt receives (string, radix): parseInt(\"1\",0)=1, parseInt(\"2\",1)=NaN, parseInt(\"3\",2)=NaN (3 is invalid in base 2).",
+        "tags": [
+            "arrays",
+            "gotcha",
+            "callbacks"
+        ]
+    },
+    {
+        "id": 15,
+        "language": "javascript",
+        "title": "Object keys coercion",
+        "code": "const a = {};\na[true] = 1;\na[1] = 2;\nconsole.log(a[\"true\"], a[\"1\"])",
+        "options": [
+            "1 2",
+            "undefined undefined",
+            "true 1",
+            "2 2"
+        ],
+        "answerIndex": 0,
+        "difficulty": "medium",
+        "explanation": "Object keys are always strings. true is coerced to \"true\", and 1 to \"1\". So a[\"true\"] = 1 and a[\"1\"] = 2. Each is stored under its string key independently.",
+        "tags": [
+            "objects",
+            "coercion"
+        ]
+    },
+    {
+        "id": 16,
+        "language": "javascript",
+        "title": "Hoisting",
+        "code": "console.log(x);\nvar x = 5;",
+        "options": [
+            "5",
+            "undefined",
+            "ReferenceError",
+            "null"
+        ],
+        "answerIndex": 1,
+        "difficulty": "easy",
+        "explanation": "var declarations are hoisted to the top of their scope, but assignments are not. So 'var x' is hoisted (x = undefined), and the assignment x = 5 happens on the next line.",
+        "tags": [
+            "hoisting",
+            "scope"
+        ]
+    },
+    {
+        "id": 17,
+        "language": "javascript",
+        "title": "let temporal dead zone",
+        "code": "console.log(y);\nlet y = 5;",
+        "options": [
+            "5",
+            "undefined",
+            "ReferenceError",
+            "null"
+        ],
+        "answerIndex": 2,
+        "difficulty": "medium",
+        "explanation": "let and const are hoisted but not initialized. Accessing them before declaration causes a ReferenceError. This period is called the Temporal Dead Zone (TDZ).",
+        "tags": [
+            "hoisting",
+            "scope",
+            "TDZ"
+        ]
+    },
+    {
+        "id": 18,
+        "language": "javascript",
+        "title": "Closure loop",
+        "code": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}\n// What is logged?",
+        "options": [
+            "0 1 2",
+            "3 3 3",
+            "undefined undefined undefined",
+            "0 0 0"
+        ],
+        "answerIndex": 1,
+        "difficulty": "hard",
+        "explanation": "var is function-scoped, so all three closures share the same 'i'. By the time the timeouts fire, the loop has finished and i = 3. Using 'let' instead of 'var' fixes this.",
+        "tags": [
+            "closures",
+            "scope",
+            "async"
+        ]
+    },
+    {
+        "id": 19,
+        "language": "javascript",
+        "title": "arguments.length",
+        "code": "function test(a, b, c) {}\nconsole.log(test.length)",
+        "options": [
+            "0",
+            "3",
+            "undefined",
+            "NaN"
+        ],
+        "answerIndex": 1,
+        "difficulty": "easy",
+        "explanation": "Function.length returns the number of formal parameters defined in the function signature. test has 3 parameters (a, b, c), so test.length = 3.",
+        "tags": [
+            "functions",
+            "properties"
+        ]
+    },
+    {
+        "id": 20,
+        "language": "javascript",
+        "title": "delete and arrays",
+        "code": "const arr = [1, 2, 3];\ndelete arr[1];\nconsole.log(arr.length)",
+        "options": [
+            "2",
+            "3",
+            "undefined",
+            "ReferenceError"
+        ],
+        "answerIndex": 1,
+        "difficulty": "medium",
+        "explanation": "delete removes the property but doesn't reindex the array or update .length. arr becomes [1, empty, 3] — a sparse array with length still 3. Use .splice() to actually remove elements.",
+        "tags": [
+            "arrays",
+            "delete",
+            "gotcha"
+        ]
+    },
+    {
+        "id": 21,
+        "language": "javascript",
+        "title": "String comparison",
+        "code": "console.log(\"abc\" < \"abd\")",
+        "options": [
+            "true",
+            "false",
+            "NaN",
+            "TypeError"
+        ],
+        "answerIndex": 0,
+        "difficulty": "easy",
+        "explanation": "String comparison is lexicographic (character by character). 'a'=='a', 'b'=='b', then 'c' < 'd' (char code 99 < 100), so \"abc\" < \"abd\" is true.",
+        "tags": [
+            "strings",
+            "comparison"
+        ]
+    },
+    {
+        "id": 22,
+        "language": "javascript",
+        "title": "Comma operator",
+        "code": "console.log((1, 2, 3))",
+        "options": [
+            "1",
+            "[1, 2, 3]",
+            "3",
+            "undefined"
+        ],
+        "answerIndex": 2,
+        "difficulty": "medium",
+        "explanation": "The comma operator evaluates each operand left to right and returns the last one. So (1, 2, 3) evaluates 1, then 2, then returns 3.",
+        "tags": [
+            "operators",
+            "comma"
+        ]
+    },
+    {
+        "id": 23,
+        "language": "javascript",
+        "title": "Immediately invoked",
+        "code": "console.log(typeof (() => {})())",
+        "options": [
+            "\"function\"",
+            "\"undefined\"",
+            "\"object\"",
+            "TypeError"
+        ],
+        "answerIndex": 1,
+        "difficulty": "medium",
+        "explanation": "The arrow function has no explicit return statement, so it returns undefined. typeof undefined is \"undefined\".",
+        "tags": [
+            "functions",
+            "arrow",
+            "typeof"
+        ]
+    },
+    {
+        "id": 24,
+        "language": "javascript",
+        "title": "Array sort gotcha",
+        "code": "console.log([10, 9, 8].sort())",
+        "options": [
+            "[8, 9, 10]",
+            "[10, 8, 9]",
+            "[10, 9, 8]",
+            "[9, 10, 8]"
+        ],
+        "answerIndex": 1,
+        "difficulty": "medium",
+        "explanation": "Array.sort() without a compare function sorts elements as strings. \"10\" < \"8\" < \"9\" lexicographically (\"1\" < \"8\" < \"9\"). Use .sort((a,b) => a-b) for numeric sorting.",
+        "tags": [
+            "arrays",
+            "sort",
+            "gotcha"
+        ]
+    },
+    {
+        "id": 25,
+        "language": "javascript",
+        "title": "Nullish coalescing",
+        "code": "console.log(0 ?? \"fallback\")",
+        "options": [
+            "0",
+            "\"fallback\"",
+            "null",
+            "undefined"
+        ],
+        "answerIndex": 0,
+        "difficulty": "easy",
+        "explanation": "?? only falls back for null or undefined, NOT for falsy values like 0, \"\", or false. Since 0 is neither null nor undefined, 0 is returned. This differs from || which would return \"fallback\".",
+        "tags": [
+            "operators",
+            "nullish"
+        ]
+    },
+    {
+        "id": 26,
+        "language": "javascript",
+        "title": "Promise resolve order",
+        "code": "console.log(\"A\");\nPromise.resolve().then(() => console.log(\"B\"));\nconsole.log(\"C\");",
+        "options": [
+            "A B C",
+            "A C B",
+            "B A C",
+            "C A B"
+        ],
+        "answerIndex": 1,
+        "difficulty": "medium",
+        "explanation": "Promises use microtasks. Synchronous code runs first: \"A\" then \"C\". After the call stack clears, the microtask queue runs, logging \"B\". Result: A C B.",
+        "tags": [
+            "promises",
+            "async",
+            "event-loop"
+        ]
+    },
+    {
+        "id": 27,
+        "language": "javascript",
+        "title": "Spread vs. rest",
+        "code": "const [a, ...b] = [1, 2, 3, 4];\nconsole.log(b)",
+        "options": [
+            "[2, 3, 4]",
+            "[1, 2, 3, 4]",
+            "2",
+            "undefined"
+        ],
+        "answerIndex": 0,
+        "difficulty": "easy",
+        "explanation": "Destructuring with rest syntax: a gets the first element (1), and ...b collects the remaining elements into an array [2, 3, 4].",
+        "tags": [
+            "destructuring",
+            "spread"
+        ]
+    },
+    {
+        "id": 28,
+        "language": "javascript",
+        "title": "Optional chaining",
+        "code": "const obj = { a: { b: null } };\nconsole.log(obj.a.b?.c?.d)",
+        "options": [
+            "null",
+            "undefined",
+            "TypeError",
+            "\"\""
+        ],
+        "answerIndex": 1,
+        "difficulty": "medium",
+        "explanation": "Optional chaining (?.) returns undefined when the value before ?. is null or undefined. obj.a.b is null, so ?.c short-circuits to undefined, and ?.d also returns undefined.",
+        "tags": [
+            "optional-chaining",
+            "null"
+        ]
+    },
+    {
+        "id": 29,
+        "language": "javascript",
+        "title": "Labeled statement",
+        "code": "let result = 0;\nouter: for (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 3; j++) {\n    if (j === 1) continue outer;\n    result++;\n  }\n}\nconsole.log(result)",
+        "options": [
+            "9",
+            "6",
+            "3",
+            "0"
+        ],
+        "answerIndex": 2,
+        "difficulty": "hard",
+        "explanation": "When j === 1, 'continue outer' skips to the next iteration of the outer loop. So for each i, only j=0 runs before skipping. That's 3 iterations × 1 increment = 3.",
+        "tags": [
+            "loops",
+            "labels",
+            "control-flow"
+        ]
+    },
+    {
+        "id": 30,
+        "language": "javascript",
+        "title": "Symbol as key",
+        "code": "const s = Symbol('id');\nconst obj = { [s]: 42 };\nconsole.log(Object.keys(obj).length)",
+        "options": [
+            "1",
+            "0",
+            "undefined",
+            "TypeError"
+        ],
+        "answerIndex": 1,
+        "difficulty": "hard",
+        "explanation": "Symbol-keyed properties are not included in Object.keys(), Object.values(), or for...in loops. They are only accessible via Object.getOwnPropertySymbols() or Reflect.ownKeys().",
+        "tags": [
+            "symbols",
+            "objects",
+            "gotcha"
+        ]
+    }
+]

@@ -19,7 +19,7 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: 'Coddle – Daily Coding Word Game',
+      title: 'Coddle – Daily Coding Challenge',
       titleTemplate: '%s · Coddle',
       htmlAttrs: {
         lang: 'en'

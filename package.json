@@ -8,7 +8,7 @@
     "dev": "nuxt dev",
     "build": "nuxt build",
     "preview": "nuxt preview",
-  "preview:ci": "node .output/server/index.mjs",
+    "preview:ci": "node .output/server/index.mjs",
     "generate": "nuxt generate",
     "lint": "eslint . --ext .ts,.js,.vue",
     "lint:fix": "pnpm lint -- --fix",
@@ -16,17 +16,13 @@
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
     "test": "vitest",
-  "lighthouse:mobile": "pnpm run build && pnpm exec lhci autorun --config=./lighthouserc.json",
-    "gen-wordlist": "node ./scripts/gen-wordlist.js",
-    "validate-words": "node ./scripts/validate-words.js",
+    "lighthouse:mobile": "pnpm run build && pnpm exec lhci autorun --config=./lighthouserc.json",
+    "validate-challenges": "node ./scripts/validate-challenges.js",
     "gen-sitemap": "node ./scripts/gen-sitemap.js",
     "deploy:vercel": "pnpm run build && pnpm exec vercel deploy --prebuilt --prod"
   },
   "dependencies": {
     "@nuxtjs/tailwindcss": "^6.14.0",
-    "axios": "^1.12.2",
-    "cheerio": "^1.1.2",
-    "node-fetch": "^3.3.2",
     "nuxt": "^3.19.2",
     "vue": "^3.5.22"
   },

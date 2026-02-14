@@ -1,7 +1,9 @@
 import { computed, ref, watch } from 'vue'
-import type { GameStatus } from '@/composables/useGame'
+import type { ChallengeStatus } from '@/composables/useChallenge'
 
-const STORAGE_KEY = 'coddle:v1:stats'
+type GameStatus = ChallengeStatus
+
+const STORAGE_KEY = 'coddle:v2:stats'
 
 export interface PlayerStats {
   gamesPlayed: number

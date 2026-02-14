@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { useHead, useRuntimeConfig, useState } from 'nuxt/app'
 import { computed, ref, watch } from 'vue'
-import { useGame } from '@/composables/useGame'
+import { useChallenge } from '@/composables/useChallenge'
 import { useShare } from '@/composables/useShare'
 import { useStats } from '@/composables/useStats'
 import { buildSeoHead, createGameJsonLd, createWebSiteJsonLd } from '@/utils/seo'
 
-const game = useGame()
+const game = useChallenge()
 const stats = useStats()
 
 const helpModalOpen = useState<boolean>('coddle:ui:help', () => false)
@@ -14,16 +14,15 @@ const winModalOpen = ref(false)
 const loseModalOpen = ref(false)
 
 const dayKey = computed(() => game.state.value.dayKey)
-const maxGuesses = computed(() => game.state.value.maxGuesses)
-const maxLetters = computed(() => game.state.value.maxLetters)
+const maxAttempts = computed(() => game.state.value.maxAttempts)
 
 const share = useShare({
   dayKey,
   status: game.status,
-  evaluations: game.evaluations,
-  guesses: game.guesses,
-  maxGuesses,
-  solution: game.solution
+  attempts: game.attempts,
+  maxAttempts,
+  challenge: game.currentChallenge,
+  isCorrect: game.isCorrect
 })
 
 const runtimeConfig = useRuntimeConfig()
@@ -46,66 +45,34 @@ useHead(
   })
 )
 
-const keyboardDisabled = computed(() => game.status.value !== 'playing')
+const gameDisabled = computed(() => game.status.value !== 'playing')
 
-const submissionMessage = computed(() => {
-  switch (game.submissionError.value) {
-    case 'not-enough-letters':
-      return 'Add more letters to complete your guess.'
-    case 'not-in-word-list':
-      return 'That word is not on the Coddle list.'
-    case 'already-complete':
-      return 'Puzzle already complete. Come back tomorrow!'
-    default:
-      return ''
-  }
+const attemptResults = computed(() => {
+  const correctIdx = game.currentChallenge.value.answerIndex
+  return game.attempts.value.map((idx) =>
+    idx === correctIdx ? 'correct' as const : 'wrong' as const
+  )
 })
 
 const shareDisabled = computed(
-  () => game.status.value === 'playing' || !share.isReady.value || share.pending.value
+  () => game.status.value === 'playing' || share.pending.value
 )
 
 const shareMessage = computed(() => {
-  if (!shareDisabled.value) {
-    return undefined
-  }
-
-  if (share.pending.value) {
-    return 'Preparing your share text…'
-  }
-
-  return share.disabledReason.value ?? 'Share unlocks after the first guess.'
+  if (!shareDisabled.value) return undefined
+  if (share.pending.value) return 'Preparing your share text…'
+  return share.disabledReason.value ?? 'Complete the challenge to share.'
 })
 
 const statsItems = computed(() => [
-  { label: 'Games Played', value: stats.stats.value.gamesPlayed },
+  { label: 'Challenges', value: stats.stats.value.gamesPlayed },
   { label: 'Win Rate', value: `${stats.winRate.value}%` },
-  { label: 'Current Streak', value: stats.stats.value.currentStreak },
-  { label: 'Max Streak', value: stats.stats.value.maxStreak }
+  { label: 'Streak', value: stats.stats.value.currentStreak },
+  { label: 'Best Streak', value: stats.stats.value.maxStreak }
 ])
 
-const solutionWord = computed(() => game.solution.value.word)
-
-const handleKeyPress = (key: string) => {
-  if (keyboardDisabled.value && key !== 'ENTER') {
-    return
-  }
-
-  if (key === 'ENTER') {
-    const submitted = game.submitGuess()
-    if (submitted) {
-      share.resetStatus()
-    }
-    return
-  }
-
-  if (key === 'BACK') {
-    game.removeLetter()
-    share.resetStatus()
-    return
-  }
-
-  game.inputLetter(key)
+const handleOptionSelect = (index: number) => {
+  game.selectOption(index)
   share.resetStatus()
 }
 
@@ -116,9 +83,7 @@ const triggerShare = () => {
 watch(
   () => game.status.value,
   (status, previous) => {
-    if (status === previous) {
-      return
-    }
+    if (status === previous) return
 
     if (status === 'won' || status === 'lost') {
       stats.recordResult(dayKey.value, status)
@@ -147,48 +112,74 @@ watch(
 </script>
 
 <template>
-  <div class="flex flex-col gap-10">
+  <div class="flex flex-col gap-8">
+    <!-- Header -->
     <section class="text-center">
-      <h1 class="text-3xl font-bold tracking-tight">Guess the 5-letter coding term in 6 tries</h1>
+      <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">
+        What does this code output?
+      </h1>
       <p class="mt-2 text-sm text-slate-400">
-        Daily puzzles for developers. Fresh word drops at 00:00 UTC.
+        Daily challenge #{{ share.dayNumber.value }} · Fresh puzzle at 00:00 UTC
       </p>
     </section>
 
-    <section class="flex flex-col items-center gap-6">
-      <CoddleBoard
-        :rows="maxGuesses.value"
-        :columns="maxLetters.value"
-        :guesses="game.guesses.value"
-        :evaluations="game.evaluations.value"
-        :current-guess="game.currentGuess.value"
-        :submission-error="game.submissionError.value"
-        :status="game.status.value"
-        :last-submitted-guess="game.lastSubmittedGuess.value"
-      />
+    <!-- Code Snippet -->
+    <section class="flex justify-center">
+      <div class="w-full max-w-2xl">
+        <CodeSnippet
+          :code="game.currentChallenge.value.code"
+          :language="game.currentChallenge.value.language"
+        />
+      </div>
+    </section>
 
-      <p v-if="submissionMessage" class="text-sm font-medium text-amber-400" role="status">
-        {{ submissionMessage }}
-      </p>
-
-      <Keyboard
-        :hints="game.keyboardHints.value"
-        :disabled="keyboardDisabled.value"
-        @press="handleKeyPress"
+    <!-- Attempt Tracker -->
+    <section class="flex justify-center">
+      <AttemptTracker
+        :max-attempts="game.state.value.maxAttempts"
+        :used-attempts="game.attempts.value.length"
+        :results="attemptResults"
       />
     </section>
 
-    <section class="flex flex-col items-center gap-3 text-center">
-      <p class="text-xs uppercase tracking-widest text-slate-500">Share your result</p>
+    <!-- Option Grid -->
+    <section class="flex justify-center">
+      <div class="w-full max-w-2xl">
+        <OptionGrid
+          :options="game.currentChallenge.value.options"
+          :attempts="game.attempts.value"
+          :correct-index="game.isRevealed.value ? game.currentChallenge.value.answerIndex : null"
+          :disabled="gameDisabled"
+          @select="handleOptionSelect"
+        />
+      </div>
+    </section>
+
+    <!-- Explanation (shown after completion) -->
+    <section v-if="game.isRevealed.value" class="flex justify-center">
+      <div class="w-full max-w-2xl">
+        <Explanation
+          :explanation="game.currentChallenge.value.explanation"
+          :correct-answer="game.currentChallenge.value.options[game.currentChallenge.value.answerIndex]"
+          :title="game.currentChallenge.value.title"
+          :is-correct="game.isCorrect.value"
+        />
+      </div>
+    </section>
+
+    <!-- Share -->
+    <section v-if="game.isRevealed.value" class="flex flex-col items-center gap-3 text-center">
+      <p class="text-xs uppercase tracking-widest text-slate-500">Share this challenge</p>
       <ShareButton
         :status="share.shareStatus.value"
         :pending="share.pending.value"
-        :disabled="shareDisabled.value"
-        :message="shareMessage.value"
+        :disabled="shareDisabled"
+        :message="shareMessage"
         @share="triggerShare"
       />
     </section>
 
+    <!-- Stats -->
     <section
       class="grid grid-cols-2 gap-4 rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:grid-cols-4"
     >
@@ -202,15 +193,17 @@ watch(
       </div>
     </section>
 
+    <!-- Help Modal -->
     <Modal v-model="helpModalOpen" title="How to play">
       <p class="mb-3">
-        Guess the hidden 5-letter programming term in six tries. Each guess must be a valid
-        coding-related word. Press Enter to submit.
+        Each day you get a short code snippet. Your job: <strong>guess what it outputs</strong>.
       </p>
       <ul class="space-y-2 text-sm text-slate-300">
-        <li>🟩 Green tiles show letters in the correct spot.</li>
-        <li>🟨 Amber tiles show letters present but in a different spot.</li>
-        <li>⬛ Gray tiles mean the letter is not in today&rsquo;s word.</li>
+        <li>🎯 Pick from 4 possible answers</li>
+        <li>💡 You get 3 attempts per challenge</li>
+        <li>✅ Correct answers reveal the explanation</li>
+        <li>❌ Wrong answers consume an attempt</li>
+        <li>🔁 New challenge drops daily at 00:00 UTC</li>
       </ul>
       <template #footer>
         <button
@@ -218,37 +211,42 @@ watch(
           class="rounded-full border border-slate-600 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-400"
           @click="helpModalOpen = false"
         >
-          Close
+          Got it
         </button>
       </template>
     </Modal>
 
-    <Modal v-model="winModalOpen" title="You win!">
+    <!-- Win Modal -->
+    <Modal v-model="winModalOpen" title="Nailed it! 🎯">
       <p class="text-sm text-slate-300">
-        Nicely done&mdash;come back tomorrow for a new coding term.
+        You got today&rsquo;s challenge right. Come back tomorrow for a new one.
       </p>
       <template #footer>
         <ShareButton
           :status="share.shareStatus.value"
           :pending="share.pending.value"
-          :disabled="shareDisabled.value"
-          :message="shareMessage.value"
+          :disabled="shareDisabled"
+          :message="shareMessage"
           @share="triggerShare"
         />
       </template>
     </Modal>
 
-    <Modal v-model="loseModalOpen" title="Better luck next time">
+    <!-- Lose Modal -->
+    <Modal v-model="loseModalOpen" title="Not this time">
       <p class="text-sm text-slate-300">
-        Today&rsquo;s word was <strong>{{ solutionWord }}</strong
-        >. Give it another shot tomorrow!
+        The answer was
+        <code class="rounded bg-slate-800/60 px-1.5 py-0.5 text-emerald-300">
+          {{ game.currentChallenge.value.options[game.currentChallenge.value.answerIndex] }}
+        </code>.
+        Better luck tomorrow!
       </p>
       <template #footer>
         <ShareButton
           :status="share.shareStatus.value"
           :pending="share.pending.value"
-          :disabled="shareDisabled.value"
-          :message="shareMessage.value"
+          :disabled="shareDisabled"
+          :message="shareMessage"
           @share="triggerShare"
         />
       </template>

@@ -15,18 +15,19 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', '"Fira Code"', '"Cascadia Code"', 'Consolas', 'monospace']
       },
       colors: {
         brand: {
           DEFAULT: '#38bdf8',
           dark: '#0ea5e9'
         },
-        tile: {
+        option: {
           idle: '#1f2937',
           correct: '#10b981',
-          present: '#f59e0b',
-          absent: '#4b5563'
+          wrong: '#ef4444',
+          disabled: '#4b5563'
         }
       }
     }

@@ -35,39 +35,12 @@ export interface WebSiteSchemaOptions {
 }
 
 export const DEFAULT_SITE_URL = 'https://coddle.dev'
-export const DEFAULT_TITLE = 'Coddle – Daily Coding Word Game'
+export const DEFAULT_TITLE = 'Coddle – Daily Coding Challenge'
 export const DEFAULT_DESCRIPTION =
-  'Guess the 5-letter programming term in 6 tries. New coding word every day. Test your developer vocabulary!'
+  'Can you guess the output? A daily code snippet challenge for developers. New puzzle every day at 00:00 UTC.'
 export const DEFAULT_IMAGE_PATH = '/social-card.png'
 
-const LETTER_FREQUENCY = new Map([
-  ['E', 12.7],
-  ['T', 9.1],
-  ['A', 8.2],
-  ['O', 7.5],
-  ['I', 7.0],
-  ['N', 6.7],
-  ['S', 6.3],
-  ['H', 6.1],
-  ['R', 6.0],
-  ['D', 4.3],
-  ['L', 4.0],
-  ['C', 2.8],
-  ['U', 2.8],
-  ['M', 2.4],
-  ['W', 2.4],
-  ['F', 2.2],
-  ['G', 2.0],
-  ['Y', 2.0],
-  ['P', 1.9],
-  ['B', 1.5],
-  ['V', 1.0],
-  ['K', 0.8],
-  ['J', 0.2],
-  ['X', 0.2],
-  ['Q', 0.1],
-  ['Z', 0.1]
-])
+
 
 function resolveSiteUrl(candidate?: string): string {
   if (!candidate) {
@@ -169,10 +142,10 @@ export function createGameJsonLd(options: GameSchemaOptions): Record<string, unk
     description: options.description ?? DEFAULT_DESCRIPTION,
     url: options.url,
     image: options.image,
-    genre: 'Word Game',
+    genre: 'Trivia Game',
     gameItem: {
       '@type': 'Thing',
-      name: 'Programming Term'
+      name: 'Code Snippet'
     },
     publisher: {
       '@type': 'Organization',
@@ -196,19 +169,4 @@ export function createWebSiteJsonLd(options: WebSiteSchemaOptions): Record<strin
       'query-input': 'required name=search_term_string'
     }
   }
-}
-
-export function estimateWordDifficulty(word: string): number {
-  const upper = word.toUpperCase()
-  if (!/^\p{L}{5}$/u.test(upper)) {
-    return 3
-  }
-  const score = upper
-    .split('')
-    .reduce((acc, letter) => acc + (LETTER_FREQUENCY.get(letter) ?? 1), 0)
-  if (score >= 40) return 1
-  if (score >= 35) return 2
-  if (score >= 30) return 3
-  if (score >= 25) return 4
-  return 5
 }

@@ -1,8 +1,18 @@
-# 🎮 Coddle - Daily Coding Word Game
+# 🎯 Coddle – Daily Coding Challenge
 
-Guess the 5-letter programming term in 6 tries. A new word every day.
+Can you guess what the code outputs? A new snippet every day at 00:00 UTC.
 
-**Status:** 🚧 In Development - v1.0 MVP
+**Status:** 🚧 In Development – v2.0 Pivot
+
+## 📸 Preview
+
+| Fresh challenge | Wrong answer | Nailed it! |
+|---|---|---|
+| ![Initial state](docs/screenshots/01-initial-state.png) | ![Wrong answer](docs/screenshots/02-wrong-answer.png) | ![Win modal](docs/screenshots/03-win-modal.png) |
+
+### Game Flow
+
+![Game flow recording](docs/screenshots/game-flow.webp)
 
 ## 🚀 Tech Stack
 
@@ -17,9 +27,8 @@ Guess the 5-letter programming term in 6 tries. A new word every day.
 # Install dependencies
 pnpm install
 
-# Generate + validate today's dataset
-pnpm run gen-wordlist
-pnpm run validate-words
+# Validate challenge data
+pnpm run validate-challenges
 
 # Sync the sitemap before running locally
 pnpm run gen-sitemap
@@ -42,37 +51,41 @@ pnpm run deploy:vercel
 
 ## 📁 Project Structure
 
-- `/src/components` - Vue components
-- `/src/composables` - Reusable logic
-- `/src/utils` - Pure functions
-- `/scripts` - Build scripts
-- `/docs` - Documentation
+- `/src/components` – Vue components (`CodeSnippet`, `OptionGrid`, `AttemptTracker`, `Explanation`)
+- `/src/composables` – Reusable logic (`useChallenge`, `useShare`, `useStats`)
+- `/src/utils` – Pure functions (`challengeBank`, `date`, `seo`)
+- `/src/static-data` – Challenge data (`challenges.json`)
+- `/scripts` – Build & validation scripts
+- `/docs` – Documentation & screenshots
 
 ## 🛠️ Available Scripts
 
-| Command                   | Description                                       |
-| ------------------------- | ------------------------------------------------- |
-| `pnpm run dev`            | Launch Nuxt in development mode with HMR          |
-| `pnpm run build`          | Create the production build                       |
-| `pnpm run lint`           | ESLint across `.ts`, `.js`, and `.vue` files      |
-| `pnpm run typecheck`      | Vue/TypeScript type checking (no emit)            |
-| `pnpm run test`           | Run Vitest unit tests                             |
-| `pnpm run gen-wordlist`   | Scrape + curate the 5-letter programming wordlist |
-| `pnpm run validate-words` | Assert structure and quality of `words.json`      |
-| `pnpm run gen-sitemap`    | Generate `public/sitemap.xml` from Nuxt routes    |
-| `pnpm run deploy:vercel`  | Deploy the prebuilt bundle to Vercel              |
+| Command                        | Description                                    |
+| ------------------------------ | ---------------------------------------------- |
+| `pnpm run dev`                 | Launch Nuxt in development mode with HMR       |
+| `pnpm run build`               | Create the production build                    |
+| `pnpm run lint`                | ESLint across `.ts`, `.js`, and `.vue` files   |
+| `pnpm run typecheck`           | Vue/TypeScript type checking (no emit)         |
+| `pnpm run test`                | Run Vitest unit tests                          |
+| `pnpm run validate-challenges` | Assert structure and quality of challenges     |
+| `pnpm run gen-sitemap`         | Generate `public/sitemap.xml` from Nuxt routes |
+| `pnpm run deploy:vercel`       | Deploy the prebuilt bundle to Vercel           |
 
 ## 🎯 Features
 
-- ✅ Daily coding word puzzle
+- ✅ Daily "Guess the Output" coding challenge
+- ✅ 30 hand-curated JavaScript challenges
+- ✅ Syntax-highlighted code snippets
+- ✅ 3-attempt multiple-choice answers
+- ✅ "Today I Learned" explanations after each challenge
+- ✅ Share results (emoji pips)
 - ✅ Mobile-first responsive design
-- ✅ Share results (emoji grid)
 - ✅ Dark mode
 - ✅ localStorage persistence
+- ✅ Stats tracking (games, win rate, streaks)
 - ✅ Server-rendered SEO (meta tags, OG, JSON-LD, sitemap, robots)
-- ⏳ Stats tracking (v1.5)
-- ⏳ Leaderboards (v2.0)
-- ⏳ Multiplayer mode (v3.0)
+- ⏳ More languages (Python, Rust, Go)
+- ⏳ Leaderboards (v2.5)
 
 ## 📈 Roadmap
 
