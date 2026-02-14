@@ -1,5 +1,5 @@
 import { useState } from 'nuxt/app'
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { getUTCDateKey, toStartOfUTCDay } from '@/utils/date'
 import { getTodayChallenge, type Challenge } from '@/utils/challengeBank'
 
@@ -103,26 +103,26 @@ export function useChallenge(today: Date = new Date()) {
         () => createInitialState({ dayKey, challenge })
     )
 
-    // Hydrate from localStorage on client
-    if (import.meta.client && !state.value.hydrated) {
-        const saved = loadPersistedState(storageKey)
-        if (saved && saved.dayKey === dayKey) {
-            state.value = {
-                ...state.value,
-                attempts: saved.attempts,
-                status: saved.status,
-                selectedIndex: saved.selectedIndex,
-                isRevealed: saved.isRevealed,
-                completedAt: saved.completedAt,
-                hydrated: true
+    // Hydrate from localStorage AFTER mount to avoid SSR mismatch
+    onMounted(() => {
+        if (!state.value.hydrated) {
+            const saved = loadPersistedState(storageKey)
+            if (saved && saved.dayKey === dayKey) {
+                state.value = {
+                    ...state.value,
+                    attempts: saved.attempts,
+                    status: saved.status,
+                    selectedIndex: saved.selectedIndex,
+                    isRevealed: saved.isRevealed,
+                    completedAt: saved.completedAt,
+                    hydrated: true
+                }
+            } else {
+                state.value.hydrated = true
             }
-        } else {
-            state.value.hydrated = true
         }
-    }
 
-    // Auto-persist on changes
-    if (import.meta.client) {
+        // Auto-persist on changes (only after hydration)
         watch(
             () => state.value,
             () => {
@@ -132,7 +132,7 @@ export function useChallenge(today: Date = new Date()) {
             },
             { deep: true }
         )
-    }
+    })
 
     const status = computed(() => state.value.status)
     const attempts = computed(() => state.value.attempts)
