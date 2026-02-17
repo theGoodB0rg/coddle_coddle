@@ -30,7 +30,7 @@ describe('date utilities', () => {
   })
 
   it('computes consistent game day index', () => {
-    const index = getGameDayIndex(new Date(Date.UTC(2025, 9, 6)))
+    const index = getGameDayIndex(new Date(Date.UTC(2026, 1, 16)))
     expect(index).toBe(2)
   })
 
