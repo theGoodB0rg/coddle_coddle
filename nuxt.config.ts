@@ -34,7 +34,7 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://coddle.dev'
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://thegoodb0rg.github.io/coddle_coddle'
     }
   },
   css: ['~/assets/main.css']

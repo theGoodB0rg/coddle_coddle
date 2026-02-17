@@ -3,7 +3,7 @@ import { useHead, useRuntimeConfig } from 'nuxt/app'
 import { buildSeoHead, createGameJsonLd } from '@/utils/seo'
 
 const runtimeConfig = useRuntimeConfig()
-const siteUrl = String(runtimeConfig.public.siteUrl ?? 'https://coddle.dev').replace(/\/+$/, '')
+const siteUrl = String(runtimeConfig.public.siteUrl ?? 'https://thegoodb0rg.github.io/coddle_coddle').replace(/\/+$/, '')
 
 useHead(
   buildSeoHead({
@@ -77,7 +77,7 @@ useHead(
     <p>
       After completing a challenge, tap <strong>Share</strong> to copy your result. It includes a
       link to
-      <a href="https://coddle.dev">coddle.dev</a> so fellow developers can
+      <a href="https://thegoodb0rg.github.io/coddle_coddle">coddle.dev</a> so fellow developers can
       play along. No spoilers — the share text only shows whether you got it right and how many
       tries it took.
     </p>

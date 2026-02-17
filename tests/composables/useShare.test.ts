@@ -67,7 +67,7 @@ describe('useShare', () => {
             '├────────────────┤',
             '│  Streak: 5🔥   │', // 2 spaces left, 3 spaces right
             '└────────────────┘',
-            'coddle.dev'
+            'thegoodb0rg.github.io/coddle_coddle'
         ].join('\n')
 
         expect(shareText.value).toBe(expected)
@@ -98,7 +98,7 @@ describe('useShare', () => {
             '├────────────────┤',
             '│  Streak: 0🔥   │',
             '└────────────────┘',
-            'coddle.dev'
+            'thegoodb0rg.github.io/coddle_coddle'
         ].join('\n')
 
         expect(shareText.value).toBe(expected)

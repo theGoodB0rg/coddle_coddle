@@ -27,7 +27,7 @@ const share = useShare({
 })
 
 const runtimeConfig = useRuntimeConfig()
-const siteUrl = String(runtimeConfig.public.siteUrl ?? 'https://coddle.dev').replace(/\/+$/, '')
+const siteUrl = String(runtimeConfig.public.siteUrl ?? 'https://thegoodb0rg.github.io/coddle_coddle').replace(/\/+$/, '')
 
 useHead(
   buildSeoHead({

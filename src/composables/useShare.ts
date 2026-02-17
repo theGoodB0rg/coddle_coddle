@@ -131,7 +131,7 @@ export function useShare(options: UseShareOptions) {
     lines.push(`│${' '.repeat(sPadLeft)}${streakText}${' '.repeat(sPadRight)}│`)
 
     lines.push(bottomBorder)
-    lines.push('coddle.dev')
+    lines.push('thegoodb0rg.github.io/coddle_coddle')
 
     return lines.join('\n')
   })

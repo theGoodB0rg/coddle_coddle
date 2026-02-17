@@ -11,7 +11,7 @@ const ROOT_DIR = path.resolve(__dirname, '..')
 const PAGES_DIR = path.join(ROOT_DIR, 'src', 'pages')
 const OUTPUT_PATH = path.join(ROOT_DIR, 'public', 'sitemap.xml')
 
-const SITE_URL = String(process.env.NUXT_PUBLIC_SITE_URL ?? 'https://coddle.dev').replace(
+const SITE_URL = String(process.env.NUXT_PUBLIC_SITE_URL ?? 'https://thegoodb0rg.github.io/coddle_coddle').replace(
   /\/+$/,
   ''
 )

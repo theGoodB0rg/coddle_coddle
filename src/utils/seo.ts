@@ -34,7 +34,7 @@ export interface WebSiteSchemaOptions {
   image: string
 }
 
-export const DEFAULT_SITE_URL = 'https://coddle.dev'
+export const DEFAULT_SITE_URL = 'https://thegoodb0rg.github.io/coddle_coddle'
 export const DEFAULT_TITLE = 'Coddle – Daily Coding Challenge'
 export const DEFAULT_DESCRIPTION =
   'Can you guess the output? A daily code snippet challenge for developers. New puzzle every day at 00:00 UTC.'
