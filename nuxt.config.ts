@@ -14,9 +14,9 @@ export default defineNuxtConfig({
     strict: true,
     shim: false
   },
-  future: {
-    compatibilityVersion: 4
-  },
+  // future: {
+  //   compatibilityVersion: 4
+  // },
   app: {
     head: {
       title: 'Coddle – Daily Coding Challenge',
