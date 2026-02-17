@@ -18,6 +18,7 @@ export default defineNuxtConfig({
   //   compatibilityVersion: 4
   // },
   app: {
+    baseURL: process.env.NUXT_APP_BASE_URL || '/',
     head: {
       title: 'Coddle – Daily Coding Challenge',
       titleTemplate: '%s · Coddle',
