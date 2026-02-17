@@ -22,7 +22,8 @@ const share = useShare({
   attempts: game.attempts,
   maxAttempts,
   challenge: game.currentChallenge,
-  isCorrect: game.isCorrect
+  isCorrect: game.isCorrect,
+  streak: computed(() => stats.stats.value.currentStreak)
 })
 
 const runtimeConfig = useRuntimeConfig()

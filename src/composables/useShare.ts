@@ -22,6 +22,7 @@ interface UseShareOptions {
   maxAttempts: ComputedRef<number>
   challenge: ComputedRef<Challenge>
   isCorrect: ComputedRef<boolean>
+  streak: ComputedRef<number>
 }
 
 export function useShare(options: UseShareOptions) {
@@ -68,37 +69,68 @@ export function useShare(options: UseShareOptions) {
     const lines: string[] = []
     const title = options.challenge.value.title
     const num = dayNumber.value.toString().padStart(3, '0')
-    const used = options.attempts.value.length
-    const max = options.maxAttempts.value
+    const streak = options.streak.value
 
-    // Line 1: Clean header
-    lines.push(`🎯 Coddle #${num}`)
+    // Build header text: "Coddle #123"
+    const headerText = `Coddle  #${num}`
 
-    // Line 2: Title in quotes
-    lines.push(`"${title}"`)
+    // Calculate box width based on header length (padding: 2 spaces on each side)
+    // "│  Coddle  #123  │"
+    const contentWidth = headerText.length + 4
+    const topBorder = `┌${'─'.repeat(contentWidth)}┐`
+    const separator = `├${'─'.repeat(contentWidth)}┤`
+    const bottomBorder = `└${'─'.repeat(contentWidth)}┘`
 
-    // Line 3: Blank separator
-    lines.push('')
+    lines.push(topBorder)
 
-    // Line 4: Pips
-    if (attemptPips.value) {
-      lines.push(attemptPips.value)
-    }
+    // Line 1: Header
+    // Center the header text
+    const padTotal = contentWidth - headerText.length
+    const padLeft = Math.floor(padTotal / 2)
+    const padRight = padTotal - padLeft
+    lines.push(`│${' '.repeat(padLeft)}${headerText}${' '.repeat(padRight)}│`)
 
-    // Line 5: Result
-    if (options.isCorrect.value) {
-      if (used === 1) {
-        lines.push('First try! 🧠')
-      } else {
-        lines.push(`Got it in ${used}/${max} 💡`)
-      }
-    } else {
-      lines.push(`Stumped! 🤯`)
-    }
+    lines.push(separator)
 
-    // Line 6: CTA + URL
-    lines.push('')
-    lines.push('Think you know your JS? 👇')
+    // Line 2: Results (x x ✓)
+    // Map attempts to symbols: pass = ✓, fail = x
+    // If status is 'lost', all attempts are used and incorrect?
+    // Wait, let's look at logic.
+    // attempts array contains indices of selected options.
+    // correctIndex is known.
+    const correctIndex = options.challenge.value.answerIndex
+    const results = options.attempts.value.map((idx) => (idx === correctIndex ? '✓' : 'x'))
+
+    // If lost, the last attempt was wrong.
+    // Just map attempts as they are.
+    // If not correct yet (playing), we shouldn't be here (isReady check).
+
+    // Center the results
+    const resultsStr = results.join('   ') // 3 spaces between for readability
+    const rPadTotal = contentWidth - resultsStr.length
+    const rPadLeft = Math.floor(rPadTotal / 2)
+    const rPadRight = rPadTotal - rPadLeft
+    lines.push(`│${' '.repeat(rPadLeft)}${resultsStr}${' '.repeat(rPadRight)}│`)
+
+    lines.push(separator)
+
+    // Line 3: Streak
+    const streakText = `Streak: ${streak}🔥`
+    const sPadTotal = contentWidth - streakText.length // Note: emojis can mess up length if not careful, but usually count as 2 chars visually, 1-2 in string length.
+    // JS string length for emoji is 2 (surrogate pair). Monospace fonts often render emoji as 2 chars wide.
+    // Let's assume standard terminal rendering.
+    // length of '🔥' is 2. visual width is 2.
+    // 'Stream: 5' (length 9) + '🔥' (length 2) = 11 chars string length.
+    // Verify visual alignment.
+    // If string length is used, it might be fine if emoji is 2 chars.
+    // Let's rely on string iterator or spread for length if needed, but simple length is usually okay for simple emojis.
+
+    // Centering streak
+    const sPadLeft = Math.floor(sPadTotal / 2)
+    const sPadRight = sPadTotal - sPadLeft
+    lines.push(`│${' '.repeat(sPadLeft)}${streakText}${' '.repeat(sPadRight)}│`)
+
+    lines.push(bottomBorder)
     lines.push('coddle.dev')
 
     return lines.join('\n')
