@@ -42,6 +42,7 @@ const openHelp = () => {
         <p>Built for developers who love language quirks.<br class="sm:hidden" /> New challenge every UTC day.</p>
       </footer>
     </div>
+    <GitHubStarButton />
   </div>
 </template>
 
